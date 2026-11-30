@@ -230,3 +230,15 @@
 - App-Icon (icon.svg + PNGs) dunkel neu gerendert; Layout.astro/Manifest: theme-color #000, iOS-Statusleiste „black“. sw.js Cache v14.
 - DESIGN.md + .impeccable/design.json neu geschrieben (Wunsch Jakob: komplett neu). Unabhängige Design-Prüfung: 6 Korrekturen umgesetzt, Verdikt „ship“.
 - Offen: Design live auf iPhone (App ggf. neu zum Home-Bildschirm hinzufügen, damit das neue Icon erscheint) und Mac prüfen, besonders Bearbeiten-Seite, Sitzungen, Einstellungen, Login; Doppeltipp auf dem iPhone testen; Quest-Seite (Abhaken, Fortschritt, Reihenfolge, mobil) und gesperrtes Wechseln testen. (Ältere offene Punkte nicht geprüft, da CHANGELOG nicht gelesen wird.)
+
+## 2026-11-30 11:12 – Dunkles Design live
+- Commit 5bc5a6e auf main gepusht; Deploy-Workflow erfolgreich, live sw.js meldet Cache v14.
+- Offen: Design live auf iPhone (App ggf. neu zum Home-Bildschirm hinzufügen, damit das neue Icon erscheint) und Mac prüfen, besonders Bearbeiten-Seite, Sitzungen, Einstellungen, Login; Doppeltipp auf dem iPhone testen; Quest-Seite (Abhaken, Fortschritt, Reihenfolge, mobil) und gesperrtes Wechseln testen. (Ältere offene Punkte nicht geprüft, da CHANGELOG nicht gelesen wird.)
+
+## 2026-11-30 11:17 – Impeccable aktualisiert
+- Design-Werkzeug Impeccable per `npx impeccable update --yes --project` aktualisiert (Engine v0.1.32, Hooks neu installiert). Betrifft nur lokale, gitignorte Dateien (.claude/skills, .claude/settings.local.json, .codex, .github/hooks).
+- Offen: Design live auf iPhone (App ggf. neu zum Home-Bildschirm hinzufügen, damit das neue Icon erscheint) und Mac prüfen, besonders Bearbeiten-Seite, Sitzungen, Einstellungen, Login; Doppeltipp auf dem iPhone testen; Quest-Seite (Abhaken, Fortschritt, Reihenfolge, mobil) und gesperrtes Wechseln testen; optional /impeccable doctor (DESIGN.md kürzen, Sidecar auffrischen). (Ältere offene Punkte nicht geprüft, da CHANGELOG nicht gelesen wird.)
+
+## 2026-11-30 13:05 – Live-Tests bestätigt
+- Jakob hat auf iPhone (installierte App) und Mac getestet, alles in Ordnung: neues dunkles Design auf allen Seiten inkl. Icon, kein Doppeltipp-Zoom, Quest-Seite (Abhaken, Fortschritt, Reihenfolge, mobil), gesperrtes Wechseln bei laufendem/pausiertem Timer. Damit ist auch der Login per Redirect in der iOS-PWA bestätigt.
+- Offen: optional /impeccable doctor (DESIGN.md kürzen, Sidecar .impeccable/design.json auffrischen). (Ältere offene Punkte nicht geprüft, da CHANGELOG nicht gelesen wird.)
