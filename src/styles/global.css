@@ -1,36 +1,40 @@
+/* Immer dunkel. Tiefe entsteht nur über Flächenhelligkeit, nicht über Linien:
+   --bar (tiefer als der Grund) < --bg < --surface (Karte) < --surface-hover (Karten-Hover) < --surface-2 (Feld, Button) < --surface-3 (Bedienelement im Panel) < --surface-4 (dessen Hover). */
 :root {
-  --bg: #f7f6f3;
-  --surface: #ffffff;
-  --text: #1d1d1f;
-  --muted: #6b6b70;
-  --border: #e3e1dc;
-  --accent: #2f5d50;
-  --accent-text: #ffffff;
-  --accent-soft: #e4eeea;
-  --warn: #b3261e;
-  --warn-text: #ffffff;
-  --ok: #2f7d4f;
+  --bar: #000000;
+  --bg: #121212;
+  --surface: #1c1c1c;
+  --surface-2: #2a2a2a;
+  --surface-hover: #242424;
+  --surface-3: #363636;
+  --surface-4: #424242;
+  --track: #3a3a3a;
+  --text: #f4f4f4;
+  --muted: #a8a8a8;
+  --accent: #1fd36a;
+  --accent-hover: #3be27f;
+  --accent-text: #06170d;
+  --accent-soft: rgb(31 211 106 / 0.14);
+  --accent-wash: #17271d;
+  --accent-wash-hover: #1c3024;
+  --warn: #f3727f;
+  --warn-hover: #f68b96;
+  --warn-text: #1f0508;
+  --ok: #1fd36a;
   --radius: 12px;
   --content: 880px;
   --tabbar: 0px;
-  color-scheme: light dark;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
   accent-color: var(--accent);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #17171a;
-    --surface: #212125;
-    --text: #ececef;
-    --muted: #9a9aa2;
-    --border: #34343a;
-    --accent: #6fb39f;
-    --accent-text: #0f1a17;
-    --accent-soft: #24332e;
-    --warn: #f08b84;
-    --warn-text: #2a0b09;
-    --ok: #7fcf9c;
-  }
+  scrollbar-color: var(--surface-3) var(--bg);
+  /* Halbtransparente Flächen auf der grün getönten Laufend-Fläche und auf der hellen Meldung. */
+  --on-wash: rgb(255 255 255 / 0.08);
+  --on-wash-hover: rgb(255 255 255 / 0.12);
+  --on-wash-2: rgb(255 255 255 / 0.1);
+  --on-wash-2-hover: rgb(255 255 255 / 0.16);
+  --on-light-hover: rgb(0 0 0 / 0.08);
+  --shadow-float: 0 8px 28px rgb(0 0 0 / 0.5);
 }
 
 * {
@@ -75,12 +79,17 @@ main {
 }
 
 h1 {
-  font-size: 1.6rem;
-  margin: 0.5rem 0 1rem;
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin: 0.75rem 0 1.25rem;
 }
 h2 {
-  font-size: 1.1rem;
-  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.6rem;
 }
 a {
   color: var(--accent);
@@ -117,20 +126,50 @@ input,
 textarea,
 select {
   width: 100%;
-  padding: 8px 10px;
-  border: 1px solid var(--border);
+  padding: 10px 12px;
+  border: none;
   border-radius: 8px;
-  background: var(--surface);
+  background: var(--surface-2);
   min-width: 0;
   caret-color: var(--accent);
+  transition: background-color 0.15s var(--ease);
+}
+input:hover,
+textarea:hover,
+select:hover {
+  background: var(--surface-3);
+}
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+/* In Panels liegt das Feld eine Stufe heller, damit es sich vom Panel abhebt. */
+.panel input,
+.panel textarea,
+.panel select {
+  background: var(--surface-3);
+}
+.panel input:hover,
+.panel textarea:hover,
+.panel select:hover {
+  background: var(--surface-4);
+}
+input[type='checkbox'],
+input[type='radio'] {
+  width: auto;
+  padding: 0;
+  background: none;
 }
 
 input:focus-visible,
 textarea:focus-visible,
-select:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 0;
+}
 button:focus-visible,
 a:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--text);
   outline-offset: 2px;
 }
 
@@ -145,51 +184,87 @@ label {
 
 button,
 a.button {
-  border: 1px solid var(--border);
-  background: var(--surface);
-  border-radius: 8px;
-  padding: 8px 14px;
+  border: none;
+  background: var(--surface-2);
+  border-radius: 99px;
+  padding: 9px 18px;
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
+  transition:
+    background-color 0.15s var(--ease),
+    transform 0.15s var(--ease);
 }
 a.button {
   text-decoration: none;
   line-height: 1.5;
+  color: var(--text);
 }
 button:hover:not(:disabled),
 a.button:hover {
-  border-color: var(--muted);
+  background: var(--surface-3);
+}
+button:active:not(:disabled),
+a.button:active {
+  transform: scale(0.97);
+}
+.panel button:not(.primary, .danger, .link, .tick),
+.card button:not(.primary, .danger, .link, .card-title) {
+  background: var(--surface-3);
+}
+.panel button:not(.primary, .danger, .link, .tick):hover:not(:disabled),
+.card button:not(.primary, .danger, .link, .card-title):hover:not(:disabled) {
+  background: var(--surface-4);
 }
 button:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: default;
 }
-button.primary,
-button.primary:hover:not(:disabled) {
+button.primary {
   background: var(--accent);
-  border-color: var(--accent);
   color: var(--accent-text);
-  font-weight: 600;
+  font-weight: 700;
 }
-button.danger,
-button.danger:hover:not(:disabled) {
+button.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: scale(1.03);
+}
+button.danger {
   background: var(--warn);
-  border-color: var(--warn);
   color: var(--warn-text);
+  font-weight: 700;
+}
+button.danger:hover:not(:disabled) {
+  background: var(--warn-hover);
+}
+button.link,
+.panel button.link,
+.card button.link {
+  background: none;
+  color: var(--muted);
+  padding: 4px 6px;
   font-weight: 600;
 }
-button.link {
-  border: none;
+button.link:hover:not(:disabled),
+.panel button.link:hover:not(:disabled),
+.card button.link:hover:not(:disabled) {
   background: none;
-  color: var(--accent);
-  padding: 4px 6px;
+  color: var(--text);
 }
-button.link:hover:not(:disabled) {
-  text-decoration: underline;
+@media (prefers-reduced-motion: reduce) {
+  button,
+  a.button {
+    transition: none;
+  }
+  button:active:not(:disabled),
+  a.button:active,
+  button.primary:hover:not(:disabled) {
+    transform: none;
+  }
 }
 button.icon {
   padding: 6px 8px;
@@ -226,9 +301,8 @@ button.icon {
 
 .panel {
   background: var(--surface);
-  border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 16px;
+  padding: 20px;
   margin: 16px 0;
 }
 .panel summary {
@@ -248,7 +322,7 @@ ul.plain {
   padding: 1px 7px;
   margin-left: 6px;
   border-radius: 99px;
-  background: var(--accent-soft);
+  background: var(--surface-3);
   color: var(--muted);
   vertical-align: middle;
 }
@@ -257,8 +331,7 @@ ul.plain {
 
 header.top {
   padding-top: env(safe-area-inset-top);
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--bar);
 }
 .top-inner {
   max-width: var(--content);
@@ -269,7 +342,8 @@ header.top {
   gap: 16px;
 }
 .brand {
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   text-decoration: none;
   color: var(--text);
 }
@@ -281,23 +355,26 @@ header.top {
 .mainnav a {
   text-decoration: none;
   color: var(--muted);
-  padding: 6px 10px;
-  border-radius: 8px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 99px;
   white-space: nowrap;
+  transition:
+    background-color 0.15s var(--ease),
+    color 0.15s var(--ease);
 }
 .mainnav a:hover {
   color: var(--text);
 }
 .mainnav a.active {
   color: var(--text);
-  background: var(--accent-soft);
-  font-weight: 600;
+  background: var(--surface-2);
 }
 .offline-pill {
   font-size: 0.8rem;
-  padding: 2px 10px;
+  padding: 3px 10px;
   border-radius: 99px;
-  border: 1px solid var(--border);
+  background: var(--surface-2);
   color: var(--muted);
   white-space: nowrap;
 }
@@ -331,8 +408,7 @@ header.top {
   position: sticky;
   top: 0;
   z-index: 5;
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
+  background: var(--surface);
 }
 .timerbar-inner {
   max-width: var(--content);
@@ -345,7 +421,25 @@ header.top {
   flex-wrap: wrap;
 }
 .timerbar.running {
-  background: var(--accent-soft);
+  background: var(--accent-wash);
+}
+.timerbar input {
+  background: var(--surface-2);
+}
+.timerbar.running input {
+  background: var(--on-wash);
+}
+.timerbar.running input:hover {
+  background: var(--on-wash-hover);
+}
+.timerbar button:not(.primary, .danger, .link) {
+  background: var(--surface-3);
+}
+.timerbar.running button:not(.primary, .danger, .link) {
+  background: var(--on-wash-2);
+}
+.timerbar.running button:not(.primary, .danger, .link):hover:not(:disabled) {
+  background: var(--on-wash-2-hover);
 }
 .timer-info {
   display: flex;
@@ -378,7 +472,7 @@ header.top {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--warn);
+  background: var(--accent);
   animation: pulse 1.6s infinite;
 }
 .dot.is-paused {
@@ -429,23 +523,35 @@ header.top {
 }
 .card {
   background: var(--surface);
-  border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 16px;
+  padding: 18px;
   display: flex;
   flex-direction: column;
   gap: 8px;
   min-width: 0;
-}
-.card.is-running {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
-}
-.card.is-paused {
-  border-color: var(--accent);
-}
-.card {
   cursor: pointer;
+  transition: background-color 0.2s var(--ease);
+}
+.card:hover {
+  background: var(--surface-hover);
+}
+/* Laufend/pausiert: grün getönte Fläche statt Rahmen oder Ring. */
+.card.is-running,
+.card.is-paused {
+  background: var(--accent-wash);
+}
+.card.is-running:hover,
+.card.is-paused:hover {
+  background: var(--accent-wash-hover);
+}
+.card.is-running .progress,
+.card.is-paused .progress {
+  background: var(--on-wash-2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
 }
 .card-title {
   /* Button ohne Button-Optik, damit die Karte wie bisher aussieht. */
@@ -456,9 +562,11 @@ header.top {
   white-space: normal;
   justify-content: flex-start;
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
   line-height: 1.3;
   color: var(--text);
+  border-radius: 4px;
   text-decoration: none;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -466,8 +574,12 @@ header.top {
   overflow: hidden;
   overflow-wrap: anywhere;
 }
-.card-title:hover {
+.card-title:hover:not(:disabled) {
+  background: none;
   text-decoration: underline;
+}
+.card-title:active:not(:disabled) {
+  transform: none;
 }
 .goal {
   margin: 0;
@@ -512,16 +624,16 @@ header.top {
   color: var(--muted);
 }
 .progress {
-  height: 8px;
+  height: 6px;
   border-radius: 99px;
-  background: var(--accent-soft);
+  background: var(--track);
   overflow: hidden;
 }
 .progress > div {
   height: 100%;
   background: var(--accent);
   border-radius: 99px;
-  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: width 0.4s var(--ease);
 }
 @media (prefers-reduced-motion: reduce) {
   .progress > div {
@@ -558,7 +670,10 @@ header.top {
   background: var(--text);
   color: var(--bg);
   font-size: 0.95rem;
-  box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
+  box-shadow: var(--shadow-float);
+}
+.notice button:hover:not(:disabled) {
+  background: var(--on-light-hover);
 }
 .notice.is-error {
   background: var(--warn);
@@ -591,10 +706,15 @@ header.top {
 .milestones {
   padding-left: 0;
   list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
+/* Zeilen trennen sich über eigene Fläche statt Trennlinie. */
 .milestones > li {
-  padding: 8px 0;
-  border-bottom: 1px solid var(--border);
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--surface-2);
 }
 .milestone-row,
 .steps li {
@@ -605,9 +725,9 @@ header.top {
 }
 .steps {
   /* Linie verbindet die Schritte sichtbar mit ihrem Meilenstein. */
-  margin: 4px 0 0 8px;
+  margin: 6px 0 0 8px;
   padding-left: 18px;
-  border-left: 2px solid var(--border);
+  background: linear-gradient(var(--track), var(--track)) left / 2px 100% no-repeat;
 }
 .step-list li {
   gap: 8px;
@@ -640,17 +760,28 @@ header.top {
   text-decoration: line-through;
   color: var(--muted);
 }
+ul.sessions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
 .sessions li {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--border);
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--surface);
+  transition: background-color 0.15s var(--ease);
+}
+.sessions li:hover {
+  background: var(--surface-hover);
 }
 .sessions li.editing {
   display: block;
-  border: none;
+  padding: 0;
+  background: none;
 }
 .sessions li .num,
 .sessions li > span:last-child {
@@ -675,38 +806,55 @@ header.top {
 .periodnav {
   margin: 8px 0 16px;
 }
+/* Filter-Pillen: einzeln stehend, aktive Pille grün gefüllt. */
 .segmented {
   display: inline-flex;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  overflow: hidden;
+  gap: 8px;
 }
 .segmented button {
-  border: none;
-  border-radius: 0;
+  padding: 7px 16px;
 }
-.segmented button.active {
+.segmented button.active,
+.segmented button.active:hover:not(:disabled) {
   background: var(--accent);
   color: var(--accent-text);
 }
 table.stats {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0 4px;
 }
 table.stats th,
 table.stats td {
-  padding: 8px 6px;
-  border-bottom: 1px solid var(--border);
+  padding: 10px 12px;
   text-align: left;
 }
+table.stats tbody th,
+table.stats tbody td {
+  background: var(--surface);
+}
+table.stats tbody th:first-child,
+table.stats tbody td:first-child {
+  border-radius: 8px 0 0 8px;
+}
+table.stats tbody th:last-child,
+table.stats tbody td:last-child {
+  border-radius: 0 8px 8px 0;
+}
+table.stats thead th {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding-block: 4px;
+}
 table.stats th {
-  font-weight: 500;
+  font-weight: 600;
   width: 35%;
 }
 table.stats tfoot th,
 table.stats tfoot td {
-  font-weight: 700;
-  border-bottom: none;
+  font-weight: 800;
+  padding-top: 14px;
 }
 .bar-cell {
   width: 45%;
@@ -769,8 +917,11 @@ table.stats tfoot td {
     grid-template-columns: repeat(4, 1fr);
     gap: 4px;
     padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
-    background: var(--surface);
-    border-top: 1px solid var(--border);
+    background: var(--bar);
+  }
+  .mainnav a.active {
+    background: none;
+    color: var(--text);
   }
   .mainnav a {
     min-height: 48px;
@@ -809,8 +960,8 @@ main.focus {
 }
 .focus-page h1 {
   margin: 8px 0 0;
-  font-size: 1.7rem;
-  line-height: 1.25;
+  font-size: 2.2rem;
+  line-height: 1.15;
   overflow-wrap: anywhere;
 }
 .focus-clock {
@@ -818,8 +969,9 @@ main.focus {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 2.4rem;
-  font-weight: 600;
+  font-size: 2.8rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
 .focus-clock .muted {
@@ -839,11 +991,7 @@ main.focus {
   max-width: 65ch;
 }
 .focus-page h2 {
-  margin: 8px 0 6px;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--muted);
+  margin: 12px 0 8px;
 }
 .focus-milestones,
 .focus-steps {
@@ -855,41 +1003,64 @@ main.focus {
   padding: 3px 0;
 }
 /* Ganze Zeile ist der Schalter zum Abhaken, ohne Button-Optik. */
-.tick {
-  border: none;
+.tick,
+.tick:hover:not(:disabled) {
   background: none;
-  padding: 3px 0;
-  gap: 10px;
+}
+.tick {
+  padding: 4px 0;
+  gap: 12px;
   align-items: flex-start;
   justify-content: flex-start;
   text-align: left;
   white-space: normal;
   border-radius: 6px;
+  font-weight: 400;
+}
+.tick:active:not(:disabled) {
+  transform: none;
 }
 .tick.strong {
-  font-weight: 600;
+  font-weight: 700;
 }
+/* Haken als gefüllter Punkt: offen grau, erledigt grün. */
 .tick .mark {
   flex: none;
-  width: 18px;
-  height: 18px;
-  margin-top: 2px;
-  border: 1.5px solid var(--muted);
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
   border-radius: 50%;
+  background: var(--surface-3);
   font-size: 0.7rem;
-  font-weight: 400;
-  line-height: 15px;
+  font-weight: 600;
+  line-height: 20px;
   text-align: center;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
+  transition:
+    background-color 0.15s var(--ease),
+    transform 0.2s var(--ease);
 }
 .tick:hover .mark {
-  border-color: var(--accent);
+  background: var(--surface-4);
+  color: var(--text);
 }
 .tick.done .mark {
   background: var(--accent);
-  border-color: var(--accent);
   color: var(--accent-text);
+}
+.tick:active .mark {
+  transform: scale(0.88);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tick .mark {
+    transition: none;
+  }
+  .tick:active .mark {
+    transform: none;
+  }
 }
 .tick.done .tick-text {
   color: var(--muted);
@@ -906,7 +1077,7 @@ main.focus {
   margin: 2px 0 4px 8px;
   padding-left: 20px;
   font-size: 0.95rem;
-  background: linear-gradient(to top, var(--accent) var(--done), var(--border) var(--done)) left / 2px 100% no-repeat;
+  background: linear-gradient(to top, var(--accent) var(--done), var(--track) var(--done)) left / 2px 100% no-repeat;
   transition: --done 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -923,4 +1094,32 @@ main.focus {
 .focus-actions input {
   flex: 1 1 200px;
   width: auto;
+}
+
+/* Gesperrte Hauptaktion (z. B. Start, solange ein anderer Timer läuft): neutrale Fläche statt blassem Grün. */
+button.primary:disabled {
+  background: var(--surface-3);
+  color: var(--muted);
+  opacity: 1;
+}
+
+/* Zurück-Link ruhig wie eine Nebenaktion, nicht als grüner Textlink. */
+a.back-link {
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+a.back-link:hover {
+  color: var(--text);
+}
+
+/* Quest-Seite schmal: Notiz eigene Zeile, darunter Pause und Stopp nebeneinander. */
+@media (max-width: 560px) {
+  .focus-actions input {
+    flex-basis: 100%;
+  }
+  .focus-actions button,
+  .focus-actions a.button {
+    flex: 1 1 0;
+  }
 }

@@ -156,6 +156,7 @@ export function QuestCard({ quest, actualMs, elapsed, timer, onOpen, onStart, on
           </>
         ) : (
           <button
+            class="primary"
             onClick={onStart}
             disabled={!!timer}
             title={timer ? `Erst „${timer.title || 'Timer'}“ stoppen.` : undefined}

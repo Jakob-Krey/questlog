@@ -219,3 +219,14 @@
 - global.css: `html { touch-action: manipulation; }` – Doppeltipp auf Meilensteine/Schritte zoomt nicht mehr. Global statt nur an den Häkchen, damit schnelles Tippen nirgends zoomt; Pinch-Zoom bleibt bewusst erhalten (Barrierefreiheit, kein `user-scalable=no`).
 - sw.js Cache v13. Build lokal geprüft, noch nicht deployt.
 - Offen: Doppeltipp auf dem iPhone (installierte App) nach dem Deploy testen; Quest-Seite (Abhaken, Fortschritt, Reihenfolge, mobil) und gesperrtes Wechseln auf der Live-Seite testen. (Ältere offene Punkte nicht geprüft, da CHANGELOG nicht gelesen wird.)
+
+## 2026-11-30 10:53 – Doppeltipp-Zoom-Sperre live
+- Commit d2a519a auf main gepusht (inkl. der bisher nicht committeten CHANGELOG-Einträge); Deploy-Workflow erfolgreich, live sw.js meldet Cache v13.
+- Offen: Doppeltipp auf dem iPhone (installierte App) testen; Quest-Seite (Abhaken, Fortschritt, Reihenfolge, mobil) und gesperrtes Wechseln auf der Live-Seite testen. (Ältere offene Punkte nicht geprüft, da CHANGELOG nicht gelesen wird.)
+
+## 2026-11-30 11:10 – Dunkles Design ohne Rahmen (Spotify-artig)
+- global.css komplett umgestellt: immer dunkel, keine Borders/Trennlinien mehr, Tiefe nur über Flächenstufen (#000 → #121212 → #1c1c1c → #2a2a2a → #363636), Pillen-Buttons, kräftiges Grün #1fd36a als einzige Akzentfarbe, laufende Quest als grün getönte Fläche, grüner „läuft“-Punkt. Stopp bleibt rot (Red-Means-Stop-Regel).
+- Overview.tsx: Start auf Karten als grüne Hauptaktion; QuestFocus.tsx/Icon.tsx: gezeichneter Haken statt „✓“; Quest-Seite mobil: Notiz eigene Zeile, Pause/Stopp nebeneinander.
+- App-Icon (icon.svg + PNGs) dunkel neu gerendert; Layout.astro/Manifest: theme-color #000, iOS-Statusleiste „black“. sw.js Cache v14.
+- DESIGN.md + .impeccable/design.json neu geschrieben (Wunsch Jakob: komplett neu). Unabhängige Design-Prüfung: 6 Korrekturen umgesetzt, Verdikt „ship“.
+- Offen: Design live auf iPhone (App ggf. neu zum Home-Bildschirm hinzufügen, damit das neue Icon erscheint) und Mac prüfen, besonders Bearbeiten-Seite, Sitzungen, Einstellungen, Login; Doppeltipp auf dem iPhone testen; Quest-Seite (Abhaken, Fortschritt, Reihenfolge, mobil) und gesperrtes Wechseln testen. (Ältere offene Punkte nicht geprüft, da CHANGELOG nicht gelesen wird.)

@@ -209,7 +209,7 @@ function Tick({
   return (
     <button class={`tick${done ? ' done' : ''}${strong ? ' strong' : ''}`} aria-pressed={done} onClick={onToggle}>
       <span class="mark" aria-hidden="true">
-        {done ? '✓' : (num ?? '')}
+        {done ? <Icon name="check" size={13} /> : (num ?? '')}
       </span>
       <span class="tick-text">{label}</span>
     </button>

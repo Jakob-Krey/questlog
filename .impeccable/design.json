@@ -1,292 +1,319 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-21T18:14:27+00:00",
+  "generatedAt": "2026-11-30T10:09:53+00:00",
   "title": "Design System: Questlog",
   "extensions": {
     "colorMeta": {
-      "waldgruen": {
+      "bar": {
+        "role": "neutral",
+        "displayName": "Tiefschwarz",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "#000000",
+          "#121212",
+          "#1c1c1c",
+          "#242424",
+          "#2a2a2a",
+          "#363636",
+          "#424242",
+          "#a8a8a8"
+        ]
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Grund",
+        "canonical": "#121212",
+        "tonalRamp": [
+          "#000000",
+          "#121212",
+          "#1c1c1c",
+          "#242424",
+          "#2a2a2a",
+          "#363636",
+          "#424242",
+          "#a8a8a8"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Fläche",
+        "canonical": "#1c1c1c",
+        "tonalRamp": [
+          "#000000",
+          "#121212",
+          "#1c1c1c",
+          "#242424",
+          "#2a2a2a",
+          "#363636",
+          "#424242",
+          "#a8a8a8"
+        ]
+      },
+      "surface-hover": {
+        "role": "neutral",
+        "displayName": "Fläche Hover",
+        "canonical": "#242424",
+        "tonalRamp": [
+          "#000000",
+          "#121212",
+          "#1c1c1c",
+          "#242424",
+          "#2a2a2a",
+          "#363636",
+          "#424242",
+          "#a8a8a8"
+        ]
+      },
+      "surface-2": {
+        "role": "neutral",
+        "displayName": "Fläche 2",
+        "canonical": "#2a2a2a",
+        "tonalRamp": [
+          "#000000",
+          "#121212",
+          "#1c1c1c",
+          "#242424",
+          "#2a2a2a",
+          "#363636",
+          "#424242",
+          "#a8a8a8"
+        ]
+      },
+      "surface-3": {
+        "role": "neutral",
+        "displayName": "Fläche 3",
+        "canonical": "#363636",
+        "tonalRamp": [
+          "#000000",
+          "#121212",
+          "#1c1c1c",
+          "#242424",
+          "#2a2a2a",
+          "#363636",
+          "#424242",
+          "#a8a8a8"
+        ]
+      },
+      "surface-4": {
+        "role": "neutral",
+        "displayName": "Fläche 4",
+        "canonical": "#424242",
+        "tonalRamp": [
+          "#000000",
+          "#121212",
+          "#1c1c1c",
+          "#242424",
+          "#2a2a2a",
+          "#363636",
+          "#424242",
+          "#a8a8a8"
+        ]
+      },
+      "track": {
+        "role": "neutral",
+        "displayName": "Spur",
+        "canonical": "#3a3a3a",
+        "tonalRamp": [
+          "#000000",
+          "#121212",
+          "#1c1c1c",
+          "#242424",
+          "#2a2a2a",
+          "#363636",
+          "#424242",
+          "#a8a8a8"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Weiß",
+        "canonical": "#f4f4f4",
+        "tonalRamp": [
+          "#000000",
+          "#121212",
+          "#1c1c1c",
+          "#242424",
+          "#2a2a2a",
+          "#363636",
+          "#424242",
+          "#f4f4f4"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Grau",
+        "canonical": "#a8a8a8",
+        "tonalRamp": [
+          "#000000",
+          "#121212",
+          "#1c1c1c",
+          "#242424",
+          "#2a2a2a",
+          "#363636",
+          "#424242",
+          "#a8a8a8"
+        ]
+      },
+      "accent": {
         "role": "primary",
-        "displayName": "Waldgrün",
-        "canonical": "#2f5d50",
+        "displayName": "Signalgrün",
+        "canonical": "#1fd36a",
         "tonalRamp": [
-          "#0f201b",
-          "#1a3730",
-          "#25493f",
-          "#2f5d50",
-          "#4a7d6f",
-          "#6fb39f",
-          "#a9d3c6",
-          "#e4eeea"
+          "#06170d",
+          "#17271d",
+          "#1c3024",
+          "#0f6b36",
+          "#169e50",
+          "#1fd36a",
+          "#3be27f",
+          "#c7f6da"
         ]
       },
-      "waldgruen-hell": {
+      "accent-hover": {
         "role": "primary",
-        "displayName": "Waldgrün hell",
-        "canonical": "#e4eeea",
+        "displayName": "Signalgrün hell",
+        "canonical": "#3be27f",
         "tonalRamp": [
-          "#24332e",
-          "#3a4f48",
-          "#5a756c",
-          "#81a096",
-          "#a9c5bb",
-          "#c8dbd4",
-          "#dae8e3",
-          "#e4eeea"
+          "#06170d",
+          "#17271d",
+          "#1c3024",
+          "#0f6b36",
+          "#169e50",
+          "#1fd36a",
+          "#3be27f",
+          "#c7f6da"
         ]
       },
-      "papier": {
-        "role": "neutral",
-        "displayName": "Papier",
-        "canonical": "#f7f6f3",
-        "tonalRamp": [
-          "#17171a",
-          "#2b2a28",
-          "#4a4844",
-          "#6e6b65",
-          "#9a968e",
-          "#c6c2ba",
-          "#e3e1dc",
-          "#f7f6f3"
-        ]
-      },
-      "blatt": {
-        "role": "neutral",
-        "displayName": "Blatt",
-        "canonical": "#ffffff",
-        "tonalRamp": [
-          "#212125",
-          "#3a3a3f",
-          "#5a5a60",
-          "#808086",
-          "#a7a7ac",
-          "#cdcdd1",
-          "#ececef",
-          "#ffffff"
-        ]
-      },
-      "tinte": {
-        "role": "neutral",
-        "displayName": "Tinte",
-        "canonical": "#1d1d1f",
-        "tonalRamp": [
-          "#1d1d1f",
-          "#323235",
-          "#4a4a4e",
-          "#6b6b70",
-          "#8e8e93",
-          "#b2b2b6",
-          "#d6d6d9",
-          "#ececef"
-        ]
-      },
-      "bleistift": {
-        "role": "neutral",
-        "displayName": "Bleistift",
-        "canonical": "#6b6b70",
-        "tonalRamp": [
-          "#232325",
-          "#38383b",
-          "#505054",
-          "#6b6b70",
-          "#86868b",
-          "#9a9aa2",
-          "#c3c3c8",
-          "#e6e6e9"
-        ]
-      },
-      "linie": {
-        "role": "neutral",
-        "displayName": "Linie",
-        "canonical": "#e3e1dc",
-        "tonalRamp": [
-          "#1f1e1c",
-          "#34343a",
-          "#57554f",
-          "#7d7a73",
-          "#a3a099",
-          "#c6c3bc",
-          "#e3e1dc",
-          "#f4f3f0"
-        ]
-      },
-      "signalrot": {
-        "role": "error",
-        "displayName": "Signalrot",
-        "canonical": "#b3261e",
-        "tonalRamp": [
-          "#3b0c09",
-          "#5f1510",
-          "#8a1d16",
-          "#b3261e",
-          "#d4544b",
-          "#f08b84",
-          "#f7bdb9",
-          "#fce8e6"
-        ]
-      },
-      "erledigt-gruen": {
-        "role": "success",
-        "displayName": "Erledigt-Grün",
-        "canonical": "#2f7d4f",
-        "tonalRamp": [
-          "#0e2717",
-          "#174126",
-          "#225d38",
-          "#2f7d4f",
-          "#4fa070",
-          "#7fcf9c",
-          "#b5e5c6",
-          "#e6f6ec"
-        ]
-      },
-      "waldgruen-nacht": {
+      "accent-text": {
         "role": "primary",
-        "displayName": "Waldgrün (Dunkelmodus)",
-        "canonical": "#6fb39f",
+        "displayName": "Grün-Schwarz",
+        "canonical": "#06170d",
         "tonalRamp": [
-          "#0f201b",
-          "#1a3730",
-          "#25493f",
-          "#2f5d50",
-          "#4a7d6f",
-          "#6fb39f",
-          "#a9d3c6",
-          "#e4eeea"
+          "#06170d",
+          "#17271d",
+          "#1c3024",
+          "#0f6b36",
+          "#169e50",
+          "#1fd36a",
+          "#3be27f",
+          "#c7f6da"
         ]
       },
-      "waldgruen-hell-nacht": {
+      "accent-soft": {
         "role": "primary",
-        "displayName": "Waldgrün hell (Dunkelmodus)",
-        "canonical": "#24332e",
+        "displayName": "Grün-Schleier",
+        "canonical": "rgb(31 211 106 / 0.14)",
         "tonalRamp": [
-          "#24332e",
-          "#3a4f48",
-          "#5a756c",
-          "#81a096",
-          "#a9c5bb",
-          "#c8dbd4",
-          "#dae8e3",
-          "#e4eeea"
+          "#06170d",
+          "#17271d",
+          "#1c3024",
+          "#0f6b36",
+          "#169e50",
+          "#1fd36a",
+          "#3be27f",
+          "#c7f6da"
         ]
       },
-      "papier-nacht": {
-        "role": "neutral",
-        "displayName": "Papier (Dunkelmodus)",
-        "canonical": "#17171a",
+      "accent-wash": {
+        "role": "primary",
+        "displayName": "Grün getönte Fläche",
+        "canonical": "#17271d",
         "tonalRamp": [
-          "#17171a",
-          "#2b2a28",
-          "#4a4844",
-          "#6e6b65",
-          "#9a968e",
-          "#c6c2ba",
-          "#e3e1dc",
-          "#f7f6f3"
+          "#06170d",
+          "#17271d",
+          "#1c3024",
+          "#0f6b36",
+          "#169e50",
+          "#1fd36a",
+          "#3be27f",
+          "#c7f6da"
         ]
       },
-      "blatt-nacht": {
-        "role": "neutral",
-        "displayName": "Blatt (Dunkelmodus)",
-        "canonical": "#212125",
+      "accent-wash-hover": {
+        "role": "primary",
+        "displayName": "Grün getönte Fläche Hover",
+        "canonical": "#1c3024",
         "tonalRamp": [
-          "#212125",
-          "#3a3a3f",
-          "#5a5a60",
-          "#808086",
-          "#a7a7ac",
-          "#cdcdd1",
-          "#ececef",
-          "#ffffff"
+          "#06170d",
+          "#17271d",
+          "#1c3024",
+          "#0f6b36",
+          "#169e50",
+          "#1fd36a",
+          "#3be27f",
+          "#c7f6da"
         ]
       },
-      "tinte-nacht": {
-        "role": "neutral",
-        "displayName": "Tinte (Dunkelmodus)",
-        "canonical": "#ececef",
+      "warn": {
+        "role": "secondary",
+        "displayName": "Weiches Signalrot",
+        "canonical": "#f3727f",
         "tonalRamp": [
-          "#1d1d1f",
-          "#323235",
-          "#4a4a4e",
-          "#6b6b70",
-          "#8e8e93",
-          "#b2b2b6",
-          "#d6d6d9",
-          "#ececef"
+          "#1f0508",
+          "#4a121a",
+          "#7d2330",
+          "#b8404f",
+          "#e05a69",
+          "#f3727f",
+          "#f68b96",
+          "#fde2e5"
         ]
       },
-      "bleistift-nacht": {
-        "role": "neutral",
-        "displayName": "Bleistift (Dunkelmodus)",
-        "canonical": "#9a9aa2",
+      "warn-hover": {
+        "role": "secondary",
+        "displayName": "Signalrot hell",
+        "canonical": "#f68b96",
         "tonalRamp": [
-          "#232325",
-          "#38383b",
-          "#505054",
-          "#6b6b70",
-          "#86868b",
-          "#9a9aa2",
-          "#c3c3c8",
-          "#e6e6e9"
+          "#1f0508",
+          "#4a121a",
+          "#7d2330",
+          "#b8404f",
+          "#e05a69",
+          "#f3727f",
+          "#f68b96",
+          "#fde2e5"
         ]
       },
-      "linie-nacht": {
-        "role": "neutral",
-        "displayName": "Linie (Dunkelmodus)",
-        "canonical": "#34343a",
+      "warn-text": {
+        "role": "secondary",
+        "displayName": "Rot-Schwarz",
+        "canonical": "#1f0508",
         "tonalRamp": [
-          "#1f1e1c",
-          "#34343a",
-          "#57554f",
-          "#7d7a73",
-          "#a3a099",
-          "#c6c3bc",
-          "#e3e1dc",
-          "#f4f3f0"
-        ]
-      },
-      "signalrot-nacht": {
-        "role": "error",
-        "displayName": "Signalrot (Dunkelmodus)",
-        "canonical": "#f08b84",
-        "tonalRamp": [
-          "#3b0c09",
-          "#5f1510",
-          "#8a1d16",
-          "#b3261e",
-          "#d4544b",
-          "#f08b84",
-          "#f7bdb9",
-          "#fce8e6"
-        ]
-      },
-      "erledigt-gruen-nacht": {
-        "role": "success",
-        "displayName": "Erledigt-Grün (Dunkelmodus)",
-        "canonical": "#7fcf9c",
-        "tonalRamp": [
-          "#0e2717",
-          "#174126",
-          "#225d38",
-          "#2f7d4f",
-          "#4fa070",
-          "#7fcf9c",
-          "#b5e5c6",
-          "#e6f6ec"
+          "#1f0508",
+          "#4a121a",
+          "#7d2330",
+          "#b8404f",
+          "#e05a69",
+          "#f3727f",
+          "#f68b96",
+          "#fde2e5"
         ]
       }
     },
     "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Laufende Uhr auf der Quest-Seite."
+      },
+      "headline-focus": {
+        "displayName": "Headline Focus",
+        "purpose": "Quest-Name auf der Quest-Seite."
+      },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Seitentitel, eine pro Seite."
+        "purpose": "Seitentitel (h1), einer pro Seite."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Abschnittsüberschriften und Quest-Namen."
+        "purpose": "Abschnittsüberschriften und Quest-Namen auf Karten."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Ist-Stunden auf der Karte."
       },
       "clock": {
         "displayName": "Clock",
-        "purpose": "Laufzeit des Timers, tabellarische Ziffern."
+        "purpose": "Laufzeit in der Timer-Leiste."
       },
       "body": {
         "displayName": "Body",
@@ -294,45 +321,62 @@
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Feldbeschriftungen und SMART-Ziel auf Karten."
+        "purpose": "Feldbeschriftungen, Ziel auf Karten."
       },
       "meta": {
         "displayName": "Meta",
-        "purpose": "Ist/Soll-Zeile und Zähler auf Karten."
+        "purpose": "Meta-Zeilen, Tabellenköpfe."
       }
     },
     "shadows": [
       {
-        "name": "laufend-ring",
-        "value": "0 0 0 1px var(--accent)",
-        "purpose": "Verdoppelt den Waldgrün-Rahmen der Karte mit laufendem Timer."
-      },
-      {
-        "name": "meldung",
-        "value": "0 6px 24px rgb(0 0 0 / 0.18)",
-        "purpose": "Toasts schweben über dem Inhalt."
+        "name": "notice",
+        "value": "0 8px 28px rgb(0 0 0 / 0.5)",
+        "purpose": "Nur für Meldungen, die frei über dem Inhalt schweben."
       }
     ],
     "motion": [
       {
-        "name": "progress-width",
-        "value": "width 0.4s",
-        "purpose": "Fortschrittsbalken wächst sanft."
+        "name": "ease",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Standard-Easing für alle Zustandsübergänge."
       },
       {
-        "name": "record-pulse",
-        "value": "opacity 1.6s infinite (50 % → 0.3)",
-        "purpose": "Aufnahmepunkt im laufenden Timer; bei reduzierter Bewegung aus."
+        "name": "state-fast",
+        "value": "0.15s",
+        "purpose": "Flächenwechsel bei Hover von Buttons, Feldern, Zeilen, Navigation."
+      },
+      {
+        "name": "card-hover",
+        "value": "0.2s",
+        "purpose": "Aufhellen der Karte beim Überfahren."
+      },
+      {
+        "name": "progress",
+        "value": "0.4s",
+        "purpose": "Füllstand von Fortschrittsbalken und Schritt-Linie."
+      },
+      {
+        "name": "press",
+        "value": "scale(0.97); primary hover scale(1.03); Haken-Marke scale(0.88)",
+        "purpose": "Druck-Feedback; bei reduzierter Bewegung aus."
+      },
+      {
+        "name": "pulse",
+        "value": "opacity 0.3 bei 50 %, 1.6s, endlos",
+        "purpose": "Aufnahmepunkt eines laufenden Timers; bei reduzierter Bewegung statisch."
       }
     ],
     "breakpoints": [
       {
         "name": "mobile",
-        "value": "560px"
+        "value": "560px",
+        "purpose": "Darunter Tab-Leiste unten, Timer-Aktionen in eigener Zeile, Balkenspalte der Auswertung aus."
       },
       {
-        "name": "container-max",
-        "value": "880px"
+        "name": "coarse-pointer",
+        "value": "(pointer: coarse)",
+        "purpose": "Touch-Ziele mindestens 44px."
       }
     ]
   },
@@ -341,129 +385,157 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Die eine gefüllte Hauptaktion eines Bereichs (Start, Anlegen, Speichern).",
+      "description": "Grün gefüllte Pille, nur für die eine Hauptaktion eines Bereichs.",
       "html": "<button class=\"ds-btn-primary\">Start</button>",
-      "css": ".ds-btn-primary{font:inherit;border-radius:8px;padding:8px 14px;cursor:pointer;white-space:nowrap;background:var(--accent,#2f5d50);border:1px solid var(--accent,#2f5d50);color:var(--accent-text,#fff);font-weight:600}.ds-btn-primary:focus-visible{outline:2px solid var(--accent,#2f5d50);outline-offset:2px}.ds-btn-primary:disabled{opacity:.5;cursor:default}"
+      "css": ":host{--bar:#000;--bg:#121212;--surface:#1c1c1c;--surface-hover:#242424;--surface-2:#2a2a2a;--surface-3:#363636;--surface-4:#424242;--track:#3a3a3a;--text:#f4f4f4;--muted:#a8a8a8;--accent:#1fd36a;--accent-hover:#3be27f;--accent-text:#06170d;--accent-wash:#17271d;--accent-wash-hover:#1c3024;--warn:#f3727f;--warn-hover:#f68b96;--warn-text:#1f0508;--ease:cubic-bezier(0.22,1,0.36,1)} .ds-btn-primary{font:600 16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;border:none;border-radius:99px;padding:9px 18px;cursor:pointer;transition:background-color .15s var(--ease),transform .15s var(--ease);background:var(--accent);color:var(--accent-text);font-weight:700}.ds-btn-primary:hover{background:var(--accent-hover);transform:scale(1.03)}.ds-btn-primary:active{transform:scale(.97)}.ds-btn-primary:focus-visible{outline:2px solid var(--text);outline-offset:2px;}"
     },
     {
       "name": "Standard Button",
       "kind": "button",
       "refersTo": "button-default",
-      "description": "Neutrale Aktion auf Blatt-Fläche mit 1px Linie.",
-      "html": "<button class=\"ds-btn\">+ Neue Quest</button>",
-      "css": ".ds-btn{font:inherit;border-radius:8px;padding:8px 14px;cursor:pointer;white-space:nowrap;background:var(--surface,#fff);border:1px solid var(--border,#e3e1dc);color:var(--text,#1d1d1f)}.ds-btn:focus-visible{outline:2px solid var(--accent,#2f5d50);outline-offset:2px}"
+      "description": "Randlose graue Pille, eine Stufe heller als der Grund.",
+      "html": "<button class=\"ds-btn\">Bearbeiten</button>",
+      "css": ":host{--bar:#000;--bg:#121212;--surface:#1c1c1c;--surface-hover:#242424;--surface-2:#2a2a2a;--surface-3:#363636;--surface-4:#424242;--track:#3a3a3a;--text:#f4f4f4;--muted:#a8a8a8;--accent:#1fd36a;--accent-hover:#3be27f;--accent-text:#06170d;--accent-wash:#17271d;--accent-wash-hover:#1c3024;--warn:#f3727f;--warn-hover:#f68b96;--warn-text:#1f0508;--ease:cubic-bezier(0.22,1,0.36,1)} .ds-btn{font:600 16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;border:none;border-radius:99px;padding:9px 18px;cursor:pointer;transition:background-color .15s var(--ease),transform .15s var(--ease);background:var(--surface-2);color:var(--text)}.ds-btn:hover{background:var(--surface-3)}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:2px solid var(--text);outline-offset:2px;}"
     },
     {
       "name": "Danger Button",
       "kind": "button",
       "refersTo": "button-danger",
-      "description": "Stopp und Löschen – Signalrot bedeutet nur das.",
+      "description": "Rote Pille, nur für Stopp und Löschen.",
       "html": "<button class=\"ds-btn-danger\">Stopp</button>",
-      "css": ".ds-btn-danger{font:inherit;border-radius:8px;padding:8px 14px;cursor:pointer;white-space:nowrap;background:var(--warn,#b3261e);border:1px solid var(--warn,#b3261e);color:var(--warn-text,#fff);font-weight:600}.ds-btn-danger:focus-visible{outline:2px solid var(--accent,#2f5d50);outline-offset:2px}"
-    },
-    {
-      "name": "Link Button",
-      "kind": "button",
-      "refersTo": "button-link",
-      "description": "Nebenaktion ohne Fläche, z. B. Abbrechen.",
-      "html": "<button class=\"ds-btn-link\">Abbrechen</button>",
-      "css": ".ds-btn-link{font:inherit;border:none;background:none;color:var(--accent,#2f5d50);padding:4px 6px;cursor:pointer;border-radius:8px}.ds-btn-link:focus-visible{outline:2px solid var(--accent,#2f5d50);outline-offset:2px}"
+      "css": ":host{--bar:#000;--bg:#121212;--surface:#1c1c1c;--surface-hover:#242424;--surface-2:#2a2a2a;--surface-3:#363636;--surface-4:#424242;--track:#3a3a3a;--text:#f4f4f4;--muted:#a8a8a8;--accent:#1fd36a;--accent-hover:#3be27f;--accent-text:#06170d;--accent-wash:#17271d;--accent-wash-hover:#1c3024;--warn:#f3727f;--warn-hover:#f68b96;--warn-text:#1f0508;--ease:cubic-bezier(0.22,1,0.36,1)} .ds-btn-danger{font:600 16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;border:none;border-radius:99px;padding:9px 18px;cursor:pointer;transition:background-color .15s var(--ease),transform .15s var(--ease);background:var(--warn);color:var(--warn-text);font-weight:700}.ds-btn-danger:hover{background:var(--warn-hover)}.ds-btn-danger:active{transform:scale(.97)}.ds-btn-danger:focus-visible{outline:2px solid var(--text);outline-offset:2px;}"
     },
     {
       "name": "Eingabefeld",
       "kind": "input",
       "refersTo": "input",
-      "description": "Volle Breite, Bleistift-Label darüber.",
-      "html": "<label class=\"ds-field\">Name<input class=\"ds-input\" placeholder=\"z. B. Masterarbeit\"></label>",
-      "css": ".ds-field{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--muted,#6b6b70)}.ds-input{font:inherit;font-size:1rem;color:var(--text,#1d1d1f);width:100%;padding:8px 10px;border:1px solid var(--border,#e3e1dc);border-radius:8px;background:var(--surface,#fff);box-sizing:border-box}.ds-input:focus-visible{outline:2px solid var(--accent,#2f5d50);outline-offset:2px}"
+      "description": "Randloses Feld auf surface-2, Fokus als weiße 2px-Kontur.",
+      "html": "<label class=\"ds-label\">Notiz<input class=\"ds-input\" placeholder=\"Woran arbeitest du?\"></label>",
+      "css": ":host{--bar:#000;--bg:#121212;--surface:#1c1c1c;--surface-hover:#242424;--surface-2:#2a2a2a;--surface-3:#363636;--surface-4:#424242;--track:#3a3a3a;--text:#f4f4f4;--muted:#a8a8a8;--accent:#1fd36a;--accent-hover:#3be27f;--accent-text:#06170d;--accent-wash:#17271d;--accent-wash-hover:#1c3024;--warn:#f3727f;--warn-hover:#f68b96;--warn-text:#1f0508;--ease:cubic-bezier(0.22,1,0.36,1)} .ds-label{display:flex;flex-direction:column;gap:4px;font:400 .9rem -apple-system,system-ui,sans-serif;color:var(--muted)}.ds-input{font:400 16px/1.5 -apple-system,system-ui,sans-serif;color:var(--text);background:var(--surface-2);border:none;border-radius:8px;padding:10px 12px;caret-color:var(--accent);transition:background-color .15s var(--ease)}.ds-input::placeholder{color:var(--muted)}.ds-input:hover{background:var(--surface-3)}.ds-input:focus-visible{outline:2px solid var(--text);outline-offset:0}"
     },
     {
       "name": "Navigation",
       "kind": "nav",
-      "refersTo": "nav-link-active",
-      "description": "Horizontale Textlinks; aktiver Punkt Waldgrün-hell hinterlegt.",
-      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link is-active\" href=\"#\">Quests</a><a class=\"ds-nav-link\" href=\"#\">Sitzungen</a><a class=\"ds-nav-link\" href=\"#\">Auswertung</a><a class=\"ds-nav-link\" href=\"#\">Reflexion</a></nav>",
-      "css": ".ds-nav{display:flex;gap:4px}.ds-nav-link{text-decoration:none;color:var(--muted,#6b6b70);padding:6px 10px;border-radius:8px;white-space:nowrap}.ds-nav-link:hover{color:var(--text,#1d1d1f)}.ds-nav-link.is-active{color:var(--text,#1d1d1f);background:var(--accent-soft,#e4eeea);font-weight:600}.ds-nav-link:focus-visible{outline:2px solid var(--accent,#2f5d50);outline-offset:2px}"
+      "refersTo": "nav-item-active",
+      "description": "Pillen-Links auf der tiefschwarzen Kopfzeile; aktiv Weiß auf surface-2.",
+      "html": "<nav class=\"ds-nav\"><a class=\"active\" href=\"#\">Quests</a><a href=\"#\">Sitzungen</a><a href=\"#\">Auswertung</a><a href=\"#\">Reflexion</a></nav>",
+      "css": ":host{--bar:#000;--bg:#121212;--surface:#1c1c1c;--surface-hover:#242424;--surface-2:#2a2a2a;--surface-3:#363636;--surface-4:#424242;--track:#3a3a3a;--text:#f4f4f4;--muted:#a8a8a8;--accent:#1fd36a;--accent-hover:#3be27f;--accent-text:#06170d;--accent-wash:#17271d;--accent-wash-hover:#1c3024;--warn:#f3727f;--warn-hover:#f68b96;--warn-text:#1f0508;--ease:cubic-bezier(0.22,1,0.36,1)} .ds-nav{display:flex;gap:4px;background:var(--bar);padding:10px 16px}.ds-nav a{font:600 16px/1.5 -apple-system,system-ui,sans-serif;color:var(--muted);text-decoration:none;padding:6px 14px;border-radius:99px;transition:background-color .15s var(--ease),color .15s var(--ease)}.ds-nav a:hover{color:var(--text)}.ds-nav a.active{color:var(--text);background:var(--surface-2)}.ds-nav a:focus-visible{outline:2px solid var(--text);outline-offset:2px;}"
     },
     {
-      "name": "Badge",
+      "name": "Filter-Pillen",
       "kind": "chip",
-      "refersTo": "badge",
-      "description": "Kleine Status-Pille neben Titeln.",
-      "html": "<span class=\"ds-badge\">pausiert</span>",
-      "css": ".ds-badge{display:inline-block;font-size:.75rem;padding:1px 7px;border-radius:99px;background:var(--accent-soft,#e4eeea);color:var(--muted,#6b6b70)}"
+      "refersTo": "filter-pill-active",
+      "description": "Einzeln stehende Pillen, die aktive grün gefüllt.",
+      "html": "<div class=\"ds-seg\"><button class=\"active\">Woche</button><button>Monat</button><button>Quartal</button></div>",
+      "css": ":host{--bar:#000;--bg:#121212;--surface:#1c1c1c;--surface-hover:#242424;--surface-2:#2a2a2a;--surface-3:#363636;--surface-4:#424242;--track:#3a3a3a;--text:#f4f4f4;--muted:#a8a8a8;--accent:#1fd36a;--accent-hover:#3be27f;--accent-text:#06170d;--accent-wash:#17271d;--accent-wash-hover:#1c3024;--warn:#f3727f;--warn-hover:#f68b96;--warn-text:#1f0508;--ease:cubic-bezier(0.22,1,0.36,1)} .ds-seg{display:inline-flex;gap:8px}.ds-seg button{font:600 16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;border:none;border-radius:99px;padding:9px 18px;cursor:pointer;transition:background-color .15s var(--ease),transform .15s var(--ease);padding:7px 16px;background:var(--surface-2);color:var(--text)}.ds-seg button:hover{background:var(--surface-3)}.ds-seg button.active{background:var(--accent);color:var(--accent-text)}.ds-seg button:focus-visible{outline:2px solid var(--text);outline-offset:2px;}"
     },
     {
       "name": "Quest-Karte",
       "kind": "card",
       "refersTo": "card",
-      "description": "Quest mit Ziel, Zahlenanker Ist/Soll + Prozent, Fortschritt, Stand gegen Plan, nächster Meilenstein; Start als Standard-Button.",
-      "html": "<article class=\"ds-card\"><a class=\"ds-card-title\" href=\"#\">Masterarbeit</a><p class=\"ds-goal\">Kapitel 1–3 als Rohfassung, die meine Betreuerin kommentieren kann.</p><div class=\"ds-figures\"><span><span class=\"ds-ist\">3:24 h</span><span class=\"ds-muted\"> von 10 h</span></span><span class=\"ds-pct\">34 %</span></div><div class=\"ds-progress\"><div style=\"width:34%\"></div></div><p class=\"ds-meta\">3:12 h hinter Plan</p><p class=\"ds-meta\">Meilenstein 3/4: Kapitel 2 Rohfassung</p><button class=\"ds-card-btn\">Start</button></article>",
-      "css": ".ds-card{background:var(--surface,#fff);border:1px solid var(--border,#e3e1dc);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;max-width:300px;color:var(--text,#1d1d1f)}.ds-card-title{font-weight:700;font-size:1.1rem;color:inherit;text-decoration:none}.ds-goal,.ds-meta{margin:0;color:var(--muted,#6b6b70);font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ds-meta{font-size:.85rem}.ds-figures{display:flex;justify-content:space-between;align-items:baseline;font-variant-numeric:tabular-nums}.ds-ist{font-size:1.35rem;font-weight:600}.ds-muted{color:var(--muted,#6b6b70)}.ds-pct{font-weight:600;color:var(--muted,#6b6b70)}.ds-progress{height:8px;border-radius:99px;background:var(--accent-soft,#e4eeea);overflow:hidden}.ds-progress>div{height:100%;background:var(--accent,#2f5d50);border-radius:99px}.ds-card-btn{align-self:flex-start;font:inherit;border-radius:8px;padding:8px 14px;cursor:pointer;background:var(--surface,#fff);border:1px solid var(--border,#e3e1dc);color:inherit}.ds-card-btn:hover{border-color:var(--muted,#6b6b70)}.ds-card-btn:focus-visible{outline:2px solid var(--accent,#2f5d50);outline-offset:2px}"
+      "description": "Randlose surface-Karte mit Zahlenanker, grünem Balken und Start-Pille; heller beim Überfahren.",
+      "html": "<article class=\"ds-card\"><strong class=\"ds-card-title\">Bachelorarbeit</strong><p class=\"ds-goal\">Kapitel 3 fertig schreiben</p><div class=\"ds-fig\"><span><b>4:30 h</b> <span class=\"ds-muted\">von 10 h</span></span><span class=\"ds-pct\">45 %</span></div><div class=\"ds-progress\"><div style=\"width:45%\"></div></div><div><button class=\"ds-start\">Start</button></div></article>",
+      "css": ":host{--bar:#000;--bg:#121212;--surface:#1c1c1c;--surface-hover:#242424;--surface-2:#2a2a2a;--surface-3:#363636;--surface-4:#424242;--track:#3a3a3a;--text:#f4f4f4;--muted:#a8a8a8;--accent:#1fd36a;--accent-hover:#3be27f;--accent-text:#06170d;--accent-wash:#17271d;--accent-wash-hover:#1c3024;--warn:#f3727f;--warn-hover:#f68b96;--warn-text:#1f0508;--ease:cubic-bezier(0.22,1,0.36,1)} .ds-card{font:400 16px/1.5 -apple-system,system-ui,sans-serif;color:var(--text);background:var(--surface);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px;max-width:300px;cursor:pointer;transition:background-color .2s var(--ease)}.ds-card:hover{background:var(--surface-hover)}.ds-card-title{font-weight:700;font-size:1.15rem;letter-spacing:-.01em;line-height:1.3}.ds-goal{margin:0;color:var(--muted);font-size:.9rem}.ds-fig{display:flex;justify-content:space-between;align-items:baseline;font-variant-numeric:tabular-nums}.ds-fig b{font-size:1.35rem;font-weight:600}.ds-muted{color:var(--muted)}.ds-pct{font-weight:600}.ds-progress{height:6px;border-radius:99px;background:var(--track);overflow:hidden}.ds-progress>div{height:100%;background:var(--accent);border-radius:99px}.ds-start{font:600 16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;border:none;border-radius:99px;padding:9px 18px;cursor:pointer;transition:background-color .15s var(--ease),transform .15s var(--ease);background:var(--accent);color:var(--accent-text);font-weight:700}.ds-start:hover{background:var(--accent-hover)}.ds-start:focus-visible{outline:2px solid var(--text);outline-offset:2px;}"
     },
     {
-      "name": "Timer-Leiste (läuft)",
-      "kind": "custom",
-      "refersTo": "",
-      "description": "Klebende Leiste mit pulsierendem Punkt, Laufzeit, Notizfeld und Stopp.",
-      "html": "<section class=\"ds-timerbar\"><div class=\"ds-timer-info\"><span class=\"ds-dot\"></span><strong>Masterarbeit</strong><span class=\"ds-clock\">1:24:07</span></div><form class=\"ds-timer-actions\" onsubmit=\"return false\"><input class=\"ds-timer-note\" placeholder=\"Notiz (optional)\"><button class=\"ds-timer-stop\">Stopp</button></form></section>",
-      "css": ".ds-timerbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 16px;background:var(--accent-soft,#e4eeea);border-bottom:1px solid var(--border,#e3e1dc);color:var(--text,#1d1d1f)}.ds-timer-info{display:flex;align-items:center;gap:10px}.ds-dot{width:10px;height:10px;border-radius:50%;background:var(--warn,#b3261e);animation:ds-pulse 1.6s infinite}@keyframes ds-pulse{50%{opacity:.3}}@media (prefers-reduced-motion:reduce){.ds-dot{animation:none}}.ds-clock{font-variant-numeric:tabular-nums;font-size:1.2rem;font-weight:600}.ds-timer-actions{display:flex;gap:8px;align-items:center}.ds-timer-note{font:inherit;padding:8px 10px;border:1px solid var(--border,#e3e1dc);border-radius:8px;background:var(--surface,#fff);color:inherit}.ds-timer-note:focus-visible,.ds-timer-stop:focus-visible{outline:2px solid var(--accent,#2f5d50);outline-offset:2px}.ds-timer-stop{font:inherit;font-weight:600;border-radius:8px;padding:8px 14px;cursor:pointer;background:var(--warn,#b3261e);border:1px solid var(--warn,#b3261e);color:var(--warn-text,#fff)}"
+      "name": "Laufende Quest-Karte",
+      "kind": "card",
+      "refersTo": "card-running",
+      "description": "Laufend: grün getönte Fläche statt Ring, rote Stopp-Pille mit pulsierendem Punkt.",
+      "html": "<article class=\"ds-card-run\"><strong>Bachelorarbeit</strong><div class=\"ds-row\"><button class=\"ds-stop\">Stopp</button><span class=\"ds-lbl\"><span class=\"ds-dot\"></span>läuft</span></div></article>",
+      "css": ":host{--bar:#000;--bg:#121212;--surface:#1c1c1c;--surface-hover:#242424;--surface-2:#2a2a2a;--surface-3:#363636;--surface-4:#424242;--track:#3a3a3a;--text:#f4f4f4;--muted:#a8a8a8;--accent:#1fd36a;--accent-hover:#3be27f;--accent-text:#06170d;--accent-wash:#17271d;--accent-wash-hover:#1c3024;--warn:#f3727f;--warn-hover:#f68b96;--warn-text:#1f0508;--ease:cubic-bezier(0.22,1,0.36,1)} .ds-card-run{font:400 16px/1.5 -apple-system,system-ui,sans-serif;color:var(--text);background:var(--accent-wash);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;max-width:300px;transition:background-color .2s var(--ease)}.ds-card-run:hover{background:var(--accent-wash-hover)}.ds-card-run strong{font-size:1.15rem;font-weight:700}.ds-row{display:flex;align-items:center;gap:10px}.ds-stop{font:600 16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;border:none;border-radius:99px;padding:9px 18px;cursor:pointer;transition:background-color .15s var(--ease),transform .15s var(--ease);background:var(--warn);color:var(--warn-text);font-weight:700}.ds-stop:hover{background:var(--warn-hover)}.ds-stop:focus-visible{outline:2px solid var(--text);outline-offset:2px;}.ds-lbl{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted)}.ds-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);animation:ds-pulse 1.6s infinite}@keyframes ds-pulse{50%{opacity:.3}}@media (prefers-reduced-motion:reduce){.ds-dot{animation:none}}"
     },
     {
-      "name": "Meldung (Toast)",
+      "name": "Haken und Schritt-Linie",
       "kind": "custom",
-      "refersTo": "",
-      "description": "Bestätigung mit Rückgängig; Fehler in Signalrot.",
-      "html": "<div class=\"ds-notice\"><span>„Spanisch B1“ gespeichert (0:42 h). Jetzt läuft „Masterarbeit“.</span><button class=\"ds-notice-action\">Rückgängig</button></div>",
-      "css": ".ds-notice{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;background:var(--text,#1d1d1f);color:var(--bg,#f7f6f3);font-size:.95rem;box-shadow:0 6px 24px rgb(0 0 0 / .18);max-width:520px}.ds-notice span{flex:1}.ds-notice-action{font:inherit;font-weight:600;background:none;border:none;color:inherit;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}.ds-notice-action:focus-visible{outline:2px solid currentColor;outline-offset:2px}"
+      "refersTo": "tick-mark",
+      "description": "Abhakbare Zeilen mit Kreis-Marke; die 2px-Linie füllt sich von unten anteilig zu erledigten Schritten.",
+      "html": "<div class=\"ds-focus\"><button class=\"ds-tick strong\"><span class=\"ds-mark\"></span><span>Kapitel 3 eingereicht</span></button><ul class=\"ds-steps\" style=\"--done:33%\"><li><button class=\"ds-tick\"><span class=\"ds-mark\">3</span><span>Korrektur lesen</span></button></li><li><button class=\"ds-tick\"><span class=\"ds-mark\">2</span><span>Entwurf schreiben</span></button></li><li><button class=\"ds-tick done\"><span class=\"ds-mark\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></span><span class=\"t\">Gliederung</span></button></li></ul></div>",
+      "css": ":host{--bar:#000;--bg:#121212;--surface:#1c1c1c;--surface-hover:#242424;--surface-2:#2a2a2a;--surface-3:#363636;--surface-4:#424242;--track:#3a3a3a;--text:#f4f4f4;--muted:#a8a8a8;--accent:#1fd36a;--accent-hover:#3be27f;--accent-text:#06170d;--accent-wash:#17271d;--accent-wash-hover:#1c3024;--warn:#f3727f;--warn-hover:#f68b96;--warn-text:#1f0508;--ease:cubic-bezier(0.22,1,0.36,1)} .ds-focus{font:400 16px/1.5 -apple-system,system-ui,sans-serif;color:var(--text);background:var(--bg);padding:16px}.ds-steps{list-style:none;margin:2px 0 4px 8px;padding:0 0 0 20px;font-size:.95rem;background:linear-gradient(to top,var(--accent) var(--done),var(--track) var(--done)) left/2px 100% no-repeat}.ds-tick{font:inherit;color:inherit;border:none;background:none;display:flex;gap:12px;align-items:flex-start;padding:4px 0;text-align:left;cursor:pointer;border-radius:6px}.ds-tick.strong{font-weight:700}.ds-tick:focus-visible{outline:2px solid var(--text);outline-offset:2px;}.ds-mark{flex:none;display:grid;place-items:center;width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--surface-3);color:var(--muted);font-size:.7rem;font-weight:600;font-variant-numeric:tabular-nums;transition:background-color .15s var(--ease),transform .2s var(--ease)}.ds-tick:hover .ds-mark{background:var(--surface-4);color:var(--text)}.ds-tick.done .ds-mark{background:var(--accent);color:var(--accent-text)}.ds-tick:active .ds-mark{transform:scale(.88)}.ds-tick.done .t{color:var(--muted);text-decoration:line-through}"
+    },
+    {
+      "name": "Meldung",
+      "kind": "custom",
+      "refersTo": "notice",
+      "description": "Helle schwebende Meldung unten mit Rückgängig; Fehler in Signalrot.",
+      "html": "<div class=\"ds-notice\"><span class=\"ds-nt\">Sitzung gespeichert.</span><button class=\"ds-na\">Rückgängig</button></div>",
+      "css": ":host{--bar:#000;--bg:#121212;--surface:#1c1c1c;--surface-hover:#242424;--surface-2:#2a2a2a;--surface-3:#363636;--surface-4:#424242;--track:#3a3a3a;--text:#f4f4f4;--muted:#a8a8a8;--accent:#1fd36a;--accent-hover:#3be27f;--accent-text:#06170d;--accent-wash:#17271d;--accent-wash-hover:#1c3024;--warn:#f3727f;--warn-hover:#f68b96;--warn-text:#1f0508;--ease:cubic-bezier(0.22,1,0.36,1)} .ds-notice{font:400 .95rem/1.5 -apple-system,system-ui,sans-serif;display:flex;align-items:center;gap:8px;padding:10px 8px 10px 14px;border-radius:12px;background:var(--text);color:var(--bg);box-shadow:0 8px 28px rgb(0 0 0 / .5);max-width:420px}.ds-nt{flex:1}.ds-na{font:600 .95rem -apple-system,system-ui,sans-serif;border:none;background:none;color:inherit;text-decoration:underline;text-underline-offset:.18em;padding:9px 12px;border-radius:99px;cursor:pointer}.ds-na:focus-visible{outline:2px solid currentColor;outline-offset:2px}"
     }
   ],
   "narrative": {
-    "northStar": "Das Feldnotizbuch",
-    "overview": "**Creative North Star: \"Das Feldnotizbuch\"**\n\nQuestlog sieht aus wie ein gut geführtes Feldnotizbuch für lange Vorhaben: warmes Papier, dunkle Tinte, feine Linien und eine einzige Farbe für das, was zählt. Die Oberfläche ist Werkzeug, nicht Bühne. Sie tritt zurück, damit Zahlen, Ziele und der laufende Timer klar lesbar bleiben – am Mac wie am Handy.\n\nDie Stimmung ist ruhig und zurückhaltend. Dekoration gibt es nicht; Farbe erscheint nur dort, wo sie etwas bedeutet: Fortschritt gegen das Wochen-Soll, der aktive Navigationspunkt, der laufende Timer, der eine Haupt-Button eines Bereichs. Die Dichte ist mittel: großzügig genug für Touch, kompakt genug, dass die Wochenübersicht ohne Scrollen erfassbar ist.\n\nKomponenten sind schlicht und präzise: dünne 1px-Linien, sanft gerundete Ecken, wenig Gewicht. Hell- und Dunkelmodus sind gleichwertig und folgen dem System.",
+    "northStar": "Licht im Dunkeln",
+    "overview": "Questlog ist immer dunkel. Ein nahezu schwarzer Grund trägt eine Leiter aus Grauflächen; jede Stufe heller heißt „liegt weiter vorn“. Es gibt keine Rahmen, keine Trennlinien, keine Konturen als Schmuck: Karten, Felder, Zeilen und Buttons grenzen sich allein dadurch ab, dass ihre Fläche heller ist als die darunter. Die Notizbuch-Optik mit 1px-Rahmen um jede Karte, jedes Feld und jede Zeile ist ausdrücklich verworfen.\n\nÜber diesem stillen Grau spricht genau eine Farbe: ein kräftiges, gesättigtes Grün. Es füllt nur, was zählt – die Hauptaktion als Pille, den Wochenfortschritt als Balken, den aktiven Filter und erledigte Haken. Läuft eine Quest, färbt sich ihre ganze Fläche grün getönt; man sieht auf einen Blick, wo die Zeit gerade hinfließt. Rot gibt es nur für Stopp, Löschen und Fehler.\n\nDie Typografie ist das System-Sans, fett und eng gesetzt in Überschriften, mit tabellarischen Ziffern für jede Zahl. Bedienelemente sind Pillen, Behälter sanft gerundete Rechtecke. Das Werkzeug soll sich auf Mac und Handy wie eine native, dunkle Medien-App anfühlen: ruhig, dicht, mit einem einzigen grünen Signal.",
     "keyCharacteristics": [
-      "Warmes Papier-Off-White als Grund, reines Weiß für Blätter (Karten, Panels, Eingaben).",
-      "Genau eine Akzentfarbe: Waldgrün.",
-      "Systemschrift, Zahlen mit fester Ziffernbreite.",
-      "Flach: Trennung über Linie und Ton, nicht über Schatten.",
-      "Vollwertiger Dunkelmodus über `prefers-color-scheme`."
+      "Immer dunkel (`color-scheme: dark`), kein heller Modus.",
+      "Keine Rahmen, keine Trennlinien; Tiefe und Gruppierung nur über Flächenhelligkeit.",
+      "Ein Bedienelement liegt immer eine Stufe heller als sein Behälter.",
+      "Genau eine Akzentfarbe: Grün, gefüllt nur für Hauptaktion, Fortschritt, aktiven Filter.",
+      "Pillenförmige Buttons, 12px-Behälter, 8px-Felder und -Zeilen.",
+      "Laufende Quest als grün getönte Fläche, nicht als Ring.",
+      "Eine Schriftfamilie (System-Sans), Zahlen in tabellarischen Ziffern."
     ],
     "rules": [
       {
         "name": "The One Voice Rule",
-        "body": "Waldgrün ist die einzige Akzentfarbe. Pro Bereich ist höchstens ein Button gefüllt; alles andere bleibt Papier, Tinte und Linie.",
-        "section": "colors"
-      },
-      {
-        "name": "The No Gold Rule",
-        "body": "Gold gehört nicht zur Oberfläche. Das Gold im App-Icon (Uhrzeiger) ist kein UI-Token; die in `global.css` definierte, ungenutzte Variable `--gold` wird nicht verwendet.",
+        "body": "Grün ist die einzige Akzentfarbe. Gefüllt wird es nur für die Hauptaktion, den Fortschritt und den aktiven Filter (dazu als Zustandsmarke: erledigter Haken, Aufnahmepunkt). Pro Bereich ist höchstens ein Button grün; alles andere bleibt auf der Grau-Leiter.",
         "section": "colors"
       },
       {
         "name": "The Red Means Stop Rule",
-        "body": "Signalrot steht ausschließlich für Stoppen, Löschen und Fehler – nie für Hervorhebung.",
+        "body": "Signalrot (`warn`) steht ausschließlich für Stoppen, Löschen und Fehler – nie für Hervorhebung. Der Stopp-Button ist per Produktentscheidung rot gefüllt.",
+        "section": "colors"
+      },
+      {
+        "name": "The Always Dark Rule",
+        "body": "Es gibt nur das dunkle Schema (`color-scheme: dark`). Keine Hell/Dunkel-Wertepaare, kein `prefers-color-scheme`-Zweig; Kopf- und Statusleiste sind schwarz.",
         "section": "colors"
       },
       {
         "name": "The Tabular Numbers Rule",
-        "body": "Jede Dauer, Uhrzeit und Stundenzahl steht in tabellarischen Ziffern (`font-variant-numeric: tabular-nums`) und in Tabellen rechtsbündig, damit Zahlen beim Ticken und untereinander nicht springen.",
+        "body": "Jede Dauer, Uhrzeit, Stunden- und Prozentzahl und jede Schrittnummer steht in tabellarischen Ziffern (`font-variant-numeric: tabular-nums`), in Tabellen rechtsbündig, damit Zahlen beim Ticken und untereinander nicht springen.",
         "section": "typography"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Es gibt keine zweite Schriftfamilie – auch nicht für Zahlen, Uhr oder Überschriften.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Line Rule",
+        "body": "Keine Rahmen, keine Konturen als Schmuck, keine Trennlinien – nirgends. Abgrenzung und Gruppierung entstehen ausschließlich über Flächenhelligkeit und Lücken auf dem Grund. Erlaubte Ausnahmen sind Funktion, nicht Dekoration: der Fokusring (2px `text`) und die Schritt-Linie auf der Quest-Seite, die ein Datenbalken ist (ihre Füllung ist der Fortschritt), kein Rahmen.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Step Brighter Rule",
+        "body": "Ein Bedienelement liegt immer eine Stufe heller als sein Behälter. Auf dem Grund sind Felder und Buttons `surface-2`; in einem Panel, einer Karte oder der Timer-Leiste `surface-3`; ihr Hover jeweils eine Stufe darüber (`surface-3` bzw. `surface-4`).",
+        "section": "elevation"
+      },
+      {
+        "name": "The Wash Not Ring Rule",
+        "body": "Zustand färbt die Fläche, nicht den Rand: Eine laufende oder pausierte Quest bekommt die grün getönte Fläche (`accent-wash`), keinen Ring, keinen Rahmen, keinen Schatten.",
+        "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** Waldgrün als einzige Akzentfarbe verwenden und pro Bereich höchstens einen Button füllen.",
-      "**Do** Flächen über Papier/Blatt-Ton und 1px Linie trennen.",
-      "**Do** alle Zeiten und Stunden in tabellarischen Ziffern setzen, in Tabellen rechtsbündig.",
-      "**Do** Bedienelemente mit 8px und Behälter mit 12px Radius runden; Balken und Badges als Pille.",
-      "**Do** jede neue Farbe als Variable mit Hell- und Dunkelwert in `:root` anlegen.",
+      "**Do** Tiefe und Gruppierung nur über die Flächen-Leiter erzeugen (`bar` < `bg` < `surface` < `surface-hover` < `surface-2` < `surface-3` < `surface-4`).",
+      "**Do** Bedienelemente eine Stufe heller als ihren Behälter setzen: auf dem Grund `surface-2`, in Panel, Karte und Timer-Leiste `surface-3`.",
+      "**Do** Grün nur gefüllt für Hauptaktion, Fortschritt und aktiven Filter verwenden; pro Bereich höchstens einen grünen Button.",
+      "**Do** laufende Quests als grün getönte Fläche (`accent-wash`) zeigen.",
+      "**Do** Buttons als Pillen (99px), Behälter mit 12px, Felder und Zeilen mit 8px runden.",
+      "**Do** alle Zeiten, Stunden und Prozente in tabellarischen Ziffern setzen, in Tabellen rechtsbündig.",
+      "**Do** jede Farbe als Variable in `:root` von `global.css` anlegen und nur darüber verwenden.",
       "**Do** Bewegung bei `prefers-reduced-motion: reduce` abschalten.",
-      "**Do** Fehler und Bestätigungen als Meldung unten zeigen – mit Ursache und nächstem Schritt, bei Timer-Aktionen mit „Rückgängig“."
+      "**Do** Fehler und Bestätigungen als Meldung unten zeigen – mit Ursache und nächstem Schritt, bei Timer-Aktionen mit „Rückgängig“.",
+      "**Do** Touch-Ziele bei grobem Zeiger mindestens 44px groß machen."
     ],
     "donts": [
-      "**Don't** Gold oder eine andere zweite Akzentfarbe in die Oberfläche einbauen.",
+      "**Don't** Rahmen, Konturen als Schmuck oder Trennlinien einsetzen; einzige Kontur ist der Fokusring (2px `text`).",
+      "**Don't** Zustände über Ringe oder Rahmen zeigen.",
+      "**Don't** einen hellen Modus oder Hell/Dunkel-Wertepaare einführen.",
+      "**Don't** eine zweite Akzentfarbe einbauen.",
       "**Don't** Signalrot für Hervorhebung nutzen; es bedeutet nur Stopp, Löschen oder Fehler.",
-      "**Don't** Farbwerte direkt in Komponenten schreiben statt über die Variablen in `global.css`.",
-      "**Don't** `alert()` verwenden oder Unicode-Zeichen (← ↑ ✕) als Icons einsetzen.",
+      "**Don't** Farbwerte direkt in Komponenten oder Regeln schreiben statt über die Variablen in `:root`.",
+      "**Don't** `alert()` verwenden oder Unicode-Zeichen (← ↑ ✕ ✓) als Icons einsetzen; Icons kommen gezeichnet aus `Icon.tsx`.",
       "**Don't** eine zweite Schriftfamilie einführen."
     ]
   }
