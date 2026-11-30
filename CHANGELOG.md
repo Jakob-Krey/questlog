@@ -204,3 +204,18 @@
 - QuestFocus.tsx, global.css: Die Linie neben den Schritten füllt sich von unten anteilig zu den erledigten Schritten (CSS-Variable `--done`, per `@property` sanft animiert). Mit statischer Testseite geprüft.
 - sw.js Cache v12, konzept.md ergänzt.
 - Offen: Quest-Seite (Abhaken, Fortschritt, Reihenfolge, mobil) und gesperrtes Wechseln auf der Live-Seite testen; Google-Popup in der installierten iOS-PWA prüfen. (Ältere offene Punkte nicht geprüft, da CHANGELOG nicht gelesen wird.)
+
+## 2026-11-26 22:52 – Schritt-Linie live
+- Commit 9e6ba73 auf main gepusht; Deploy-Workflow erfolgreich.
+- Offen: Quest-Seite (Abhaken, Fortschritt, Reihenfolge, mobil) und gesperrtes Wechseln auf der Live-Seite testen; Google-Popup in der installierten iOS-PWA prüfen. (Ältere offene Punkte nicht geprüft, da CHANGELOG nicht gelesen wird.)
+
+## 2026-11-30 10:47 – authDomain auf questlog-85f26.web.app
+- Lokale .env: PUBLIC_FIREBASE_AUTH_DOMAIN=questlog-85f26.web.app; GitHub-Secret FIREBASE_ENV mit den sechs PUBLIC_FIREBASE_*-Zeilen neu gesetzt (ohne OAuth-Client-ID, die hat ihr eigenes Secret).
+- Warum: Auth-Handler liegt damit auf derselben Origin wie die App; Safari/iOS-PWA blockieren sonst den Login per Redirect (Third-Party-Storage). Weiterleitungs-URI .../__/auth/handler ist im OAuth-Client eingetragen (Jakob, 30.11.).
+- Workflow „Deploy (live)“ für 9e6ba73 neu gestartet, erfolgreich; Live-Bundle enthält nur noch web.app. Code unverändert: firebase.json hat keine Rewrites, sw.js lässt /__/ durch.
+- Offen: Login am Mac (Browser) und in der installierten iOS-PWA testen (vorher App einmal neu laden, damit der neue Build greift); Quest-Seite (Abhaken, Fortschritt, Reihenfolge, mobil) und gesperrtes Wechseln auf der Live-Seite testen. (Ältere offene Punkte nicht geprüft, da CHANGELOG nicht gelesen wird.)
+
+## 2026-11-30 10:52 – Kein Doppeltipp-Zoom auf dem Handy
+- global.css: `html { touch-action: manipulation; }` – Doppeltipp auf Meilensteine/Schritte zoomt nicht mehr. Global statt nur an den Häkchen, damit schnelles Tippen nirgends zoomt; Pinch-Zoom bleibt bewusst erhalten (Barrierefreiheit, kein `user-scalable=no`).
+- sw.js Cache v13. Build lokal geprüft, noch nicht deployt.
+- Offen: Doppeltipp auf dem iPhone (installierte App) nach dem Deploy testen; Quest-Seite (Abhaken, Fortschritt, Reihenfolge, mobil) und gesperrtes Wechseln auf der Live-Seite testen. (Ältere offene Punkte nicht geprüft, da CHANGELOG nicht gelesen wird.)

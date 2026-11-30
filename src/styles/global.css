@@ -37,6 +37,11 @@
   box-sizing: border-box;
 }
 
+/* Kein Doppeltipp-Zoom auf dem Handy (z. B. beim Abhaken); Pinch-Zoom bleibt möglich. */
+html {
+  touch-action: manipulation;
+}
+
 body {
   margin: 0;
   background: var(--bg);
