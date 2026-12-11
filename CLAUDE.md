@@ -12,7 +12,7 @@ Questlog: persönliches Zeittracking (Quests mit Timer) als PWA. Freigegebene Ak
 - Es läuft immer nur **ein** Timer: Zustand ausschließlich im Dokument `users/{uid}/state/activeTimer`. Start/Stopp per `writeBatch` (funktioniert offline), nicht per Transaktion.
 - Timer-Sitzungen bekommen die ID `t_<startedAt-Millis>` (idempotent bei Stopp von mehreren Geräten).
 - Quests und Meilensteine haben bewusst **kein Enddatum**.
-- Todoist **jetzt nicht** einbauen (kommt später über Cloud Functions). Das Feld `todoistLabel` bleibt optional und ungenutzt.
+- Todoist nur lesend über den PHP-Proxy in `proxy/` (All-Inkl, Entscheidung 2026-12-11): Zuordnung per Label `quest-…` im Quest-Feld `todoistLabel`. Der Todoist-Token gehört nie ins Frontend oder ins Repo; abgehakt wird nur in Todoist.
 - Rein statischer Build (kein SSR, keine Astro-Server-Endpunkte). Spark-Plan: keine Cloud Functions.
 - Firebase-Config nur über `PUBLIC_FIREBASE_*`-Variablen aus `.env`, nie hart im Code.
 

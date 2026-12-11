@@ -4,6 +4,7 @@ import { useLive } from '../lib/hooks';
 import { reportError } from '../lib/notify';
 import { pauseQuestTimer, resumeQuestTimer, startQuestTimer, stopRunningTimer } from '../lib/timerActions';
 import { formatDuration, workedMs } from '../lib/time';
+import { LABEL_PREFIX, normalizeLabel } from '../lib/todoist';
 import { STATUS_LABEL, type Milestone, type Quest, type QuestStatus, type Session, type Step } from '../lib/types';
 import Icon from './Icon';
 import Loading from './Loading';
@@ -107,6 +108,7 @@ function QuestForm({ uid, quest }: { uid: string; quest: Quest }) {
   const [goal, setGoal] = useState(quest.goal);
   const [hours, setHours] = useState(String(quest.weeklyHours));
   const [status, setStatus] = useState<QuestStatus>(quest.status);
+  const [label, setLabel] = useState(quest.todoistLabel ?? '');
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -116,6 +118,7 @@ function QuestForm({ uid, quest }: { uid: string; quest: Quest }) {
     setGoal(quest.goal);
     setHours(String(quest.weeklyHours));
     setStatus(quest.status);
+    setLabel(quest.todoistLabel ?? '');
   }, [quest.updatedAt]);
 
   return (
@@ -126,8 +129,12 @@ function QuestForm({ uid, quest }: { uid: string; quest: Quest }) {
         const weeklyHours = Number(hours.replace(',', '.'));
         if (!name.trim()) return setError('Bitte gib der Quest einen Namen.');
         if (!(weeklyHours > 0)) return setError('Bitte ein Wochen-Soll über 0 Stunden angeben.');
+        const todoistLabel = normalizeLabel(label);
+        if (todoistLabel === null)
+          return setError(`Das Todoist-Label muss mit „${LABEL_PREFIX}“ beginnen und darf keine Leerzeichen enthalten.`);
         setError(null);
-        updateQuest(uid, quest.id, { name: name.trim(), goal: goal.trim(), weeklyHours, status }).catch((err) =>
+        setLabel(todoistLabel);
+        updateQuest(uid, quest.id, { name: name.trim(), goal: goal.trim(), weeklyHours, status, todoistLabel }).catch((err) =>
           reportError('Speichern der Quest', err),
         );
         setSaved(true);
@@ -165,6 +172,21 @@ function QuestForm({ uid, quest }: { uid: string; quest: Quest }) {
           </select>
         </label>
       </div>
+      <label>
+        Todoist-Label (optional)
+        <input
+          value={label}
+          placeholder={`${LABEL_PREFIX}name`}
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellcheck={false}
+          onInput={(e) => setLabel(e.currentTarget.value)}
+          aria-describedby="todoist-label-hint"
+        />
+        <span id="todoist-label-hint" class="muted hint">
+          Offene Todoist-Aufgaben mit diesem Label erscheinen auf der Quest-Seite.
+        </span>
+      </label>
       {error && (
         <p class="error" role="alert">
           {error}

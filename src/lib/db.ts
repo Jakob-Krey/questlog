@@ -48,7 +48,7 @@ function toQuest(id: string, d: DocumentData): Quest {
     milestones: ((d.milestones ?? []) as Milestone[])
       .map((m) => ({ ...m, steps: m.steps ?? [] }))
       .sort((a, b) => a.order - b.order),
-    todoistLabel: d.todoistLabel,
+    todoistLabel: typeof d.todoistLabel === 'string' && d.todoistLabel ? d.todoistLabel : undefined,
     createdAt: ms(d.createdAt),
     updatedAt: ms(d.updatedAt),
   };
@@ -107,7 +107,7 @@ export function createQuest(
 export function updateQuest(
   uid: string,
   id: string,
-  patch: Partial<Pick<Quest, 'name' | 'goal' | 'weeklyHours' | 'status' | 'milestones'>>,
+  patch: Partial<Pick<Quest, 'name' | 'goal' | 'weeklyHours' | 'status' | 'milestones' | 'todoistLabel'>>,
 ): Promise<void> {
   return updateDoc(doc(questsCol(uid), id), { ...patch, updatedAt: serverTimestamp() });
 }

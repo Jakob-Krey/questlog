@@ -1,0 +1,10 @@
+# Authorization-Header an PHP durchreichen (bei All-Inkl läuft PHP als CGI/FPM).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP:Authorization} .
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>
+
+# Nur index.php ausliefern, keine Verzeichnisliste.
+Options -Indexes
+DirectoryIndex index.php

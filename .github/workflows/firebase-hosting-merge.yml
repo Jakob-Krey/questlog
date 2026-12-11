@@ -19,7 +19,10 @@ jobs:
           printf '%s\n' "$FIREBASE_ENV" > .env
           # OAuth-Client-ID für den Kalender-Sync liegt in einem eigenen Secret.
           printf 'PUBLIC_GOOGLE_OAUTH_CLIENT_ID=%s\n' "$GOOGLE_OAUTH_CLIENT_ID" >> .env
+          # URL des Todoist-Proxys (kein Geheimnis, daher Repo-Variable); leer = Todoist-Anzeige aus.
+          printf 'PUBLIC_TODOIST_PROXY_URL=%s\n' "$TODOIST_PROXY_URL" >> .env
         env:
+          TODOIST_PROXY_URL: ${{ vars.TODOIST_PROXY_URL }}
           FIREBASE_ENV: ${{ secrets.FIREBASE_ENV }}
           GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.PUBLIC_GOOGLE_OAUTH_CLIENT_ID }}
       - name: Firebase-Config prüfen (ohne Werte auszugeben)
