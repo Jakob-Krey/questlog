@@ -1,4 +1,4 @@
-# Questlog – Konzept (freigegeben 2026-11-21, geändert 2026-11-21: freier Timer entfällt; 2026-11-23: Timer pausierbar; 2026-11-24: Google-Kalender-Sync; 2026-11-26: kein Plan-Hinweis auf den Karten, Quest-Seite, kein Wechseln, Unterschritte)
+# Questlog – Konzept (freigegeben 2026-11-21, geändert 2026-11-21: freier Timer entfällt; 2026-11-23: Timer pausierbar; 2026-11-24: Google-Kalender-Sync; 2026-11-26: kein Plan-Hinweis auf den Karten, Quest-Seite, kein Wechseln, Unterschritte; 2026-12-11: Todoist-Aufgaben pro Quest)
 
 Persönliches Zeittracking als Web-App/PWA für Mac und Handy. Quests sind SMART-Ziele mit Meilensteinen, bewusst ohne Enddaten. Zeit wird ausschließlich pro Quest gemessen; freie Timer ohne Quest gibt es nicht (mehr).
 
@@ -40,11 +40,16 @@ Persönliches Zeittracking als Web-App/PWA für Mac und Handy. Quests sind SMART
 - Access-Token nur im Speicher (Google Identity Services), angefordert direkt im Klick-Handler; nach der ersten Zustimmung ohne erneute Nachfrage.
 - Sync aus: Es wird nichts in den Kalender geschrieben oder markiert; bestehende Termine bleiben. Alte Sitzungen werden nicht nachträglich übertragen.
 
+**Todoist-Aufgaben** (Entscheidung 2026-12-11)
+- Pro Quest ein optionales Todoist-Label mit Präfix `quest-` (z. B. `quest-studium`), auf der Bearbeiten-Seite pflegbar. Neue Quests brauchen keine Code-Änderung.
+- Die Quest-Seite zeigt unter den Meilensteinen alle offenen Todoist-Aufgaben mit diesem Label (Priorität egal), sortiert nach Fälligkeit, jede als Link nach Todoist. Nur Anzeige: abgehakt wird in Todoist, keine eigene Reihenfolge oder Planung in Questlog. Ohne Label bleibt der Abschnitt weg; ohne Treffer ist die Liste leer.
+- Abruf über einen PHP-Proxy auf dem All-Inkl-Hosting (eigene Subdomain mit SSL): Todoist-Token in einer Config außerhalb des Web-Ordners, Prüfung des Firebase-ID-Tokens (nur Jakobs uid), CORS nur für die Questlog-Domain, Antwort gruppiert nach Label. Code in `proxy/`, URL als `PUBLIC_TODOIST_PROXY_URL`.
+
 **PWA**
 - Installierbar auf Mac (Safari „Zum Dock hinzufügen“) und Handy (Home-Bildschirm). Rein statischer Astro-Build.
 
 **Nicht im Umfang**
-- Todoist-Anbindung (kommt später über Cloud Functions).
+- Todoist-Aufgaben in Questlog abhaken, anlegen oder planen.
 - Done-Logbuch.
 
 ## Datenmodell (Firestore)
@@ -55,7 +60,7 @@ users/{uid}
 ├─ quests/{questId}
 │    name, goal, weeklyHours, status: "active"|"paused"|"archived",
 │    milestones: [{ id, text, done, order, steps: [{ id, text, done }] }],
-│    todoistLabel? (optional, erst später genutzt), createdAt, updatedAt
+│    todoistLabel? (optional, Todoist-Label „quest-…“), createdAt, updatedAt
 ├─ sessions/{sessionId}
 │    questId | null (null nur bei alten freien Sitzungen), title, start, end, pauses: [{ start, end }], note?, autoStopped,
 │    calendar?: { eventId, synced }   (fehlt = nie für den Sync vorgesehen; synced false = wird nachgeholt)

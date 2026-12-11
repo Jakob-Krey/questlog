@@ -242,3 +242,9 @@
 ## 2026-11-30 13:05 – Live-Tests bestätigt
 - Jakob hat auf iPhone (installierte App) und Mac getestet, alles in Ordnung: neues dunkles Design auf allen Seiten inkl. Icon, kein Doppeltipp-Zoom, Quest-Seite (Abhaken, Fortschritt, Reihenfolge, mobil), gesperrtes Wechseln bei laufendem/pausiertem Timer. Damit ist auch der Login per Redirect in der iOS-PWA bestätigt.
 - Offen: optional /impeccable doctor (DESIGN.md kürzen, Sidecar .impeccable/design.json auffrischen). (Ältere offene Punkte nicht geprüft, da CHANGELOG nicht gelesen wird.)
+
+## 2026-12-11 16:10 – Todoist-Aufgaben pro Quest (PHP-Proxy)
+- Neuer PHP-Proxy `proxy/` für All-Inkl (lib.php, public/index.php, .htaccess, config.example.php, README, tests/run.php): prüft das Firebase-ID-Token selbst (RS256 gegen Google-Zertifikate, aud/iss/exp, nur erlaubte uid), CORS nur für Questlog-Origins, holt offene Aufgaben über Todoist API v1 und gruppiert nach `quest-`-Labels. Reines PHP ohne Composer, damit es ohne Build auf dem Shared Hosting läuft; Token liegt außerhalb des Document Root.
+- Frontend: `src/lib/todoist.ts` (neu), Label-Feld auf der Bearbeiten-Seite (QuestEdit.tsx), Abschnitt „Aufgaben“ auf der Quest-Seite (QuestFocus.tsx, lädt beim Öffnen und bei Rückkehr zur Seite), Styles, sw.js Cache v15. Bestehendes Feld `todoistLabel` wird genutzt, Rules unverändert.
+- `PUBLIC_TODOIST_PROXY_URL` kommt in den Workflows aus der Repo-Variable `TODOIST_PROXY_URL` (kein Secret); leer = Abschnitt aus. CLAUDE.md und konzept.md angepasst (alte Regel „Todoist später über Cloud Functions“ ersetzt).
+- Offen: Proxy bei All-Inkl einrichten (Subdomain mit SSL, Upload, config.php mit Todoist-Token und uid), Repo-Variable `TODOIST_PROXY_URL` setzen, danach auf iPhone und Mac testen. optional /impeccable doctor. (Ältere offene Punkte nicht geprüft, da CHANGELOG nicht gelesen wird.)

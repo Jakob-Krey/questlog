@@ -19,3 +19,7 @@ CLAUDE.local.md
 .github/agents/impeccable-*
 .github/hooks/impeccable.json
 .github/skills/impeccable/
+
+# Todoist-Proxy: echte Config und Cache nie committen
+proxy/config.php
+proxy/cache/

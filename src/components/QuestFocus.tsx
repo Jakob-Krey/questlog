@@ -5,6 +5,7 @@ import { reportError } from '../lib/notify';
 import { timerElapsed, totalsByQuest, weeklyRatio, withRunningTimer } from '../lib/stats';
 import { pauseQuestTimer, resumeQuestTimer, startQuestTimer, stopRunningTimer } from '../lib/timerActions';
 import { formatClock, formatDuration, formatHours, periodRange } from '../lib/time';
+import { fetchQuestTasks, plainContent, proxyUrl, tasksForLabel, type TasksByLabel } from '../lib/todoist';
 import type { Quest, Session } from '../lib/types';
 import Icon from './Icon';
 import Loading from './Loading';
@@ -144,6 +145,8 @@ function QuestFocus({ uid, timer }: PageProps) {
         </section>
       )}
 
+      {proxyUrl && quest.todoistLabel && <TodoistTasks label={quest.todoistLabel} />}
+
       {current && timer ? (
         <form
           class="focus-actions"
@@ -213,5 +216,57 @@ function Tick({
       </span>
       <span class="tick-text">{label}</span>
     </button>
+  );
+}
+
+/**
+ * Offene Todoist-Aufgaben mit dem Label der Quest, nur zur Anzeige (abgehakt wird in Todoist).
+ * Wird beim Öffnen und bei Rückkehr zur Seite neu geladen.
+ */
+function TodoistTasks({ label }: { label: string }) {
+  const [all, setAll] = useState<TasksByLabel | 'error' | undefined>(undefined);
+
+  useEffect(() => {
+    let alive = true;
+    const load = () =>
+      fetchQuestTasks()
+        .then((t) => alive && setAll(t))
+        .catch((e) => {
+          console.error(e);
+          // Bereits geladene Aufgaben bei einem späteren Fehler stehen lassen.
+          if (alive) setAll((prev) => (prev && prev !== 'error' ? prev : 'error'));
+        });
+    load();
+    const onVisible = () => document.visibilityState === 'visible' && load();
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      alive = false;
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, []);
+
+  const tasks = all && all !== 'error' ? tasksForLabel(all, label) : [];
+  return (
+    <section aria-busy={all === undefined}>
+      <h2>Aufgaben</h2>
+      {all === undefined ? (
+        <p class="muted">Lade Aufgaben aus Todoist …</p>
+      ) : all === 'error' ? (
+        <p class="muted">Todoist ist gerade nicht erreichbar.</p>
+      ) : tasks.length === 0 ? (
+        <p class="muted">Keine offenen Aufgaben mit @{label}.</p>
+      ) : (
+        <ul class="focus-tasks">
+          {tasks.map((t) => (
+            <li key={t.id}>
+              <a href={t.url} target="_blank" rel="noopener noreferrer">
+                <span class="task-text">{plainContent(t.content)}</span>
+                {t.due && <span class="muted task-due">{t.due.string || t.due.date}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }

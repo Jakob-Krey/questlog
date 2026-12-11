@@ -8,6 +8,7 @@ interface ImportMetaEnv {
   readonly PUBLIC_FIREBASE_MESSAGING_SENDER_ID: string;
   readonly PUBLIC_FIREBASE_APP_ID: string;
   readonly PUBLIC_GOOGLE_OAUTH_CLIENT_ID?: string;
+  readonly PUBLIC_TODOIST_PROXY_URL?: string;
 }
 
 interface ImportMeta {
