@@ -30,7 +30,7 @@ Gegenüber Toggl, Clockify & Co.:
 
 - Genutzt auf dem Mac (als installierte PWA im Dock) und auf dem Handy (Home-Bildschirm); der laufende Timer ist auf allen Geräten live sichtbar und überall stoppbar.
 - Typischer Ablauf: Quest-Timer starten, arbeiten, stoppen (optional mit Notiz); vergessene Sitzungen nachtragen oder korrigieren; wöchentlich Auswertung ansehen und Reflexion schreiben.
-- Todoist ist das separate Werkzeug für kleine Aufgaben; eine Anbindung (Label pro Quest) ist für später angedacht, aber nicht im Umfang.
+- Todoist ist das separate Werkzeug für kleine Aufgaben. Questlog zeigt auf der Quest-Seite nur an, welche offenen Todoist-Aufgaben das Label der Quest tragen; abgehakt und geplant wird in Todoist.
 
 ## Capabilities and Constraints
 
@@ -43,7 +43,7 @@ Gegenüber Toggl, Clockify & Co.:
 - Mehrarbeit über dem Wochen-Soll wird als Prozentzahl über 100 % gezeigt, ohne Wertung.
 - Begriffe: Quest, Meilenstein, Sitzung, Timer, Wochen-Soll, Reflexion, „Ohne Quest“. Oberfläche durchgängig auf Deutsch.
 - Technisch: rein statischer Build (Astro + Preact-Inseln), Firebase Spark-Plan (keine Cloud Functions), offline-fähig.
-- Nicht im Umfang: Todoist-Anbindung, Done-Logbuch, Enddaten jeglicher Art.
+- Nicht im Umfang: Todoist-Aufgaben in Questlog bearbeiten, Done-Logbuch, Enddaten jeglicher Art.
 
 ## Brand Commitments
 
