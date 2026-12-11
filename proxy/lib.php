@@ -169,7 +169,6 @@ function ql_http_get(string $url, array $headers = []): array
     ]);
     $body = curl_exec($ch);
     $status = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-    curl_close($ch);
     if ($body === false) {
         throw new RuntimeException('network');
     }
