@@ -248,3 +248,8 @@
 - Frontend: `src/lib/todoist.ts` (neu), Label-Feld auf der Bearbeiten-Seite (QuestEdit.tsx), Abschnitt „Aufgaben“ auf der Quest-Seite (QuestFocus.tsx, lädt beim Öffnen und bei Rückkehr zur Seite), Styles, sw.js Cache v15. Bestehendes Feld `todoistLabel` wird genutzt, Rules unverändert.
 - `PUBLIC_TODOIST_PROXY_URL` kommt in den Workflows aus der Repo-Variable `TODOIST_PROXY_URL` (kein Secret); leer = Abschnitt aus. CLAUDE.md und konzept.md angepasst (alte Regel „Todoist später über Cloud Functions“ ersetzt).
 - Offen: Proxy bei All-Inkl einrichten (Subdomain mit SSL, Upload, config.php mit Todoist-Token und uid), Repo-Variable `TODOIST_PROXY_URL` setzen, danach auf iPhone und Mac testen. optional /impeccable doctor. (Ältere offene Punkte nicht geprüft, da CHANGELOG nicht gelesen wird.)
+
+## 2026-12-11 22:17 – Todoist-Proxy eingerichtet, PR gemergt
+- Proxy läuft unter https://todoist.quotespace.de/ (All-Inkl, Zielordner /todoist-proxy/public/, PHP 8.5); Repo-Variable TODOIST_PROXY_URL gesetzt (Jakob).
+- proxy/lib.php: curl_close entfernt (ab PHP 8.5 veraltet, sonst Warnung in der JSON-Antwort möglich).
+- Offen: Todoist-Aufgaben live auf iPhone und Mac prüfen (Label bei einer Quest eintragen); optional /impeccable doctor. (Ältere offene Punkte nicht geprüft, da CHANGELOG nicht gelesen wird.)
