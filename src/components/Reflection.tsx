@@ -4,6 +4,7 @@ import { useLive, useNow } from '../lib/hooks';
 import { reportError } from '../lib/notify';
 import { totalsByQuest, withRunningTimer } from '../lib/stats';
 import { formatDuration, isoWeek, periodRange } from '../lib/time';
+import { fetchCompletedTasks, plainContent, proxyUrl, tasksForLabel, useTodoist, type TodoistTask } from '../lib/todoist';
 import type { Quest, Reflection as R, Session } from '../lib/types';
 import Loading from './Loading';
 import PeriodNav from './PeriodNav';
@@ -21,13 +22,18 @@ function Reflection({ uid, timer }: PageProps) {
   const quests = useLive<Quest[]>((cb) => watchQuests(uid, cb), [uid]);
   const sessions = useLive<Session[]>((cb) => watchSessionsInRange(uid, week.from, week.to, cb), [uid, week.from]);
   const reflections = useLive<R[]>((cb) => watchReflections(uid, kw, cb), [uid, kw]);
+  // In dieser Woche abgehakte Todoist-Aufgaben (ein Abruf für alle Quests).
+  const done = useTodoist(() => fetchCompletedTasks(week.from, week.to), [kw], !!proxyUrl);
 
   if (!quests || !sessions || !reflections) return <Loading />;
 
   const entries = withRunningTimer(sessions, timer, now);
   const totals = totalsByQuest(entries, week.from, week.to);
-  // Aktive Quests plus alle, zu denen es in dieser Woche schon eine Reflexion gibt.
-  const shown = quests.filter((q) => q.status === 'active' || reflections.some((r) => r.questId === q.id));
+  const doneFor = (q: Quest) => (done && done !== 'error' ? tasksForLabel(done, q.todoistLabel) : []);
+  // Aktive Quests plus alle, zu denen es in dieser Woche schon eine Reflexion oder erledigte Aufgaben gibt.
+  const shown = quests.filter(
+    (q) => q.status === 'active' || reflections.some((r) => r.questId === q.id) || doneFor(q).length > 0,
+  );
 
   return (
     <>
@@ -42,6 +48,7 @@ function Reflection({ uid, timer }: PageProps) {
           kw={kw}
           actualMs={totals.get(q.id) ?? 0}
           reflection={reflections.find((r) => r.questId === q.id)}
+          doneTasks={proxyUrl && q.todoistLabel ? (done === 'error' ? 'error' : done && doneFor(q)) : null}
         />
       ))}
     </>
@@ -54,9 +61,11 @@ interface CardProps {
   kw: string;
   actualMs: number;
   reflection?: R;
+  /** null = kein Todoist-Label, undefined = lädt, 'error' = nicht erreichbar. */
+  doneTasks: TodoistTask[] | 'error' | undefined | null;
 }
 
-function ReflectionCard({ uid, quest, kw, actualMs, reflection }: CardProps) {
+function ReflectionCard({ uid, quest, kw, actualMs, reflection, doneTasks }: CardProps) {
   const [text, setText] = useState(reflection?.text ?? '');
   const [dirty, setDirty] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -86,6 +95,7 @@ function ReflectionCard({ uid, quest, kw, actualMs, reflection }: CardProps) {
           Ist {formatDuration(actualMs)} / Soll {quest.weeklyHours} h
         </span>
       </div>
+      {doneTasks !== null && <DoneTasks tasks={doneTasks} />}
       <textarea
         rows={3}
         value={text}
@@ -107,5 +117,29 @@ function ReflectionCard({ uid, quest, kw, actualMs, reflection }: CardProps) {
         )}
       </div>
     </form>
+  );
+}
+
+const dayFmt = new Intl.DateTimeFormat('de-DE', { weekday: 'short' });
+
+/** In dieser Woche in Todoist abgehakte Aufgaben der Quest, mit Wochentag. */
+function DoneTasks({ tasks }: { tasks: TodoistTask[] | 'error' | undefined }) {
+  if (tasks === undefined) return <p class="muted hint">Lade erledigte Aufgaben aus Todoist …</p>;
+  if (tasks === 'error') return <p class="muted hint">Todoist ist gerade nicht erreichbar.</p>;
+  if (tasks.length === 0) return <p class="muted hint">Diese Woche keine Todoist-Aufgaben abgehakt.</p>;
+  return (
+    <div>
+      <p class="muted hint">Erledigt in Todoist ({tasks.length})</p>
+      <ul class="done-tasks">
+        {tasks.map((t) => (
+          <li key={`${t.id}_${t.completedAt}`}>
+            <span class="muted task-day">{t.completedAt ? dayFmt.format(new Date(t.completedAt)).replace('.', '') : ''}</span>
+            <a href={t.url} target="_blank" rel="noopener noreferrer">
+              {plainContent(t.content)}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

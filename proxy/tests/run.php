@@ -67,6 +67,21 @@ check('Link zur Aufgabe', $g['quest-studium'][0]['url'] === 'https://app.todoist
 check('Fälligkeit übernommen', $g['quest-studium'][0]['due'] === ['date' => '2026-12-12', 'string' => 'morgen', 'isRecurring' => true]);
 check('keine internen Felder', !array_key_exists('_order', $g['quest-studium'][0]));
 
+$c = ql_group_tasks([
+    ['id' => '7', 'content' => 'Später erledigt', 'labels' => ['quest-studium'], 'completed_at' => '2026-12-10T09:00:00.000000Z'],
+    ['id' => '8', 'content' => 'Früher erledigt', 'labels' => ['quest-studium'], 'checked' => true, 'completed_at' => '2026-12-08T18:30:00.000000Z'],
+    ['id' => '9', 'content' => 'Offen', 'labels' => ['quest-studium']],
+], true);
+check('erledigt: nur erledigte, nach Erledigungszeit', array_column($c['quest-studium'], 'id') === ['8', '7']);
+check('erledigt: completedAt übernommen', $c['quest-studium'][0]['completedAt'] === '2026-12-08T18:30:00.000000Z');
+check('offen: kein completedAt', !array_key_exists('completedAt', $g['quest-studium'][0]));
+
+check('Zeitraum gültig', ql_parse_range('2026-12-07T00:00:00Z', '2026-12-14T00:00:00Z') === [strtotime('2026-12-07T00:00:00Z'), strtotime('2026-12-14T00:00:00Z')]);
+check('Zeitraum mit Offset', ql_parse_range('2026-12-06T23:00:00.000Z', '2026-12-13T23:00:00+00:00')[1] === strtotime('2026-12-13T23:00:00Z'));
+check('Zeitraum verdreht', throws(fn() => ql_parse_range('2026-12-14T00:00:00Z', '2026-12-07T00:00:00Z'), 'range'));
+check('Zeitraum zu lang', throws(fn() => ql_parse_range('2026-01-01T00:00:00Z', '2026-12-01T00:00:00Z'), 'range'));
+check('Zeitraum kein Datum', throws(fn() => ql_parse_range('gestern', '2026-12-07T00:00:00Z'), 'range'));
+
 $allowed = ['https://questlog-85f26.web.app', 'https://questlog-85f26--*.web.app'];
 check('Origin exakt', ql_origin_allowed('https://questlog-85f26.web.app', $allowed));
 check('Origin Vorschau', ql_origin_allowed('https://questlog-85f26--pr12-abc.web.app', $allowed));
@@ -109,6 +124,17 @@ check('gefälschtes Token 401', $s === 401);
 check('fremde uid 403', $s === 403);
 [$s, $b] = req($port, 'GET', [$o, 'Authorization: Bearer ' . sign($live, $key)]);
 check('eigene uid erreicht Todoist (hier 502, da Token/Netz fehlt)', $s === 502 && str_contains((string) $b, 'todoist'));
+function reqUrl(int $port, string $path, array $headers): int
+{
+    $ctx = stream_context_create(['http' => ['method' => 'GET', 'header' => implode("\r\n", $headers), 'ignore_errors' => true, 'timeout' => 15]]);
+    @file_get_contents("http://127.0.0.1:$port$path", false, $ctx);
+    preg_match('#HTTP/\S+ (\d+)#', $http_response_header[0] ?? '', $m);
+    return (int) ($m[1] ?? 0);
+}
+$auth = 'Authorization: Bearer ' . sign($live, $key);
+check('erledigt ohne Zeitraum 400', reqUrl($port, '/?completed=1', [$o, $auth]) === 400);
+check('erledigt mit Zeitraum erreicht Todoist (502)', reqUrl($port, '/?completed=1&since=2026-12-07T00:00:00Z&until=2026-12-14T00:00:00Z', [$o, $auth]) === 502);
+check('erledigt ohne Token 401', reqUrl($port, '/?completed=1&since=2026-12-07T00:00:00Z&until=2026-12-14T00:00:00Z', [$o]) === 401);
 proc_terminate($proc);
 
 echo $fails === 0 ? "Alle Tests bestanden\n" : "$fails Test(s) fehlgeschlagen\n";

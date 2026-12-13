@@ -27,6 +27,8 @@ export interface Quest {
   status: QuestStatus;
   milestones: Milestone[];
   todoistLabel?: string;
+  /** Eigene Reihenfolge der offenen Todoist-Aufgaben (Task-IDs); neue stehen dahinter. */
+  todoistOrder?: string[];
   createdAt: number;
   updatedAt: number;
 }

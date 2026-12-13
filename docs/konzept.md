@@ -1,4 +1,4 @@
-# Questlog – Konzept (freigegeben 2026-11-21, geändert 2026-11-21: freier Timer entfällt; 2026-11-23: Timer pausierbar; 2026-11-24: Google-Kalender-Sync; 2026-11-26: kein Plan-Hinweis auf den Karten, Quest-Seite, kein Wechseln, Unterschritte; 2026-12-11: Todoist-Aufgaben pro Quest)
+# Questlog – Konzept (freigegeben 2026-11-21, geändert 2026-11-21: freier Timer entfällt; 2026-11-23: Timer pausierbar; 2026-11-24: Google-Kalender-Sync; 2026-11-26: kein Plan-Hinweis auf den Karten, Quest-Seite, kein Wechseln, Unterschritte; 2026-12-11: Todoist-Aufgaben pro Quest; 2026-12-13: Todoist-Reihenfolge und erledigte Aufgaben in der Reflexion)
 
 Persönliches Zeittracking als Web-App/PWA für Mac und Handy. Quests sind SMART-Ziele mit Meilensteinen, bewusst ohne Enddaten. Zeit wird ausschließlich pro Quest gemessen; freie Timer ohne Quest gibt es nicht (mehr).
 
@@ -42,14 +42,16 @@ Persönliches Zeittracking als Web-App/PWA für Mac und Handy. Quests sind SMART
 
 **Todoist-Aufgaben** (Entscheidung 2026-12-11)
 - Pro Quest ein optionales Todoist-Label mit Präfix `quest-` (z. B. `quest-studium`), auf der Bearbeiten-Seite pflegbar. Neue Quests brauchen keine Code-Änderung.
-- Die Quest-Seite zeigt unter den Meilensteinen alle offenen Todoist-Aufgaben mit diesem Label (Priorität egal), sortiert nach Fälligkeit, jede als Link nach Todoist. Nur Anzeige: abgehakt wird in Todoist, keine eigene Reihenfolge oder Planung in Questlog. Ohne Label bleibt der Abschnitt weg; ohne Treffer ist die Liste leer.
+- Die Quest-Seite zeigt unter den Meilensteinen alle offenen Todoist-Aufgaben mit diesem Label (Priorität egal), jede als Link nach Todoist. Abgehakt und geplant wird nur in Todoist. Ohne Label bleibt der Abschnitt weg; ohne Treffer ist die Liste leer.
+- Reihenfolge (Entscheidung 2026-12-13): Auf der Bearbeiten-Seite lassen sich die offenen Aufgaben einer Quest per Pfeil umsortieren; die Quest-Seite zeigt sie in dieser Reihenfolge. Neue, noch nicht einsortierte Aufgaben stehen dahinter, nach Fälligkeit. Die Reihenfolge gilt nur in Questlog.
+- Wochenreflexion (Entscheidung 2026-12-13): Jede Quest-Karte listet die in dieser Kalenderwoche in Todoist abgehakten Aufgaben mit ihrem Label (mit Wochentag, Link nach Todoist). Quests mit erledigten Aufgaben erscheinen dort auch, wenn sie nicht aktiv sind.
 - Abruf über einen PHP-Proxy auf dem All-Inkl-Hosting (eigene Subdomain mit SSL): Todoist-Token in einer Config außerhalb des Web-Ordners, Prüfung des Firebase-ID-Tokens (nur Jakobs uid), CORS nur für die Questlog-Domain, Antwort gruppiert nach Label. Code in `proxy/`, URL als `PUBLIC_TODOIST_PROXY_URL`.
 
 **PWA**
 - Installierbar auf Mac (Safari „Zum Dock hinzufügen“) und Handy (Home-Bildschirm). Rein statischer Astro-Build.
 
 **Nicht im Umfang**
-- Todoist-Aufgaben in Questlog abhaken, anlegen oder planen.
+- Todoist-Aufgaben in Questlog abhaken, anlegen oder terminieren.
 - Done-Logbuch.
 
 ## Datenmodell (Firestore)
@@ -60,7 +62,8 @@ users/{uid}
 ├─ quests/{questId}
 │    name, goal, weeklyHours, status: "active"|"paused"|"archived",
 │    milestones: [{ id, text, done, order, steps: [{ id, text, done }] }],
-│    todoistLabel? (optional, Todoist-Label „quest-…“), createdAt, updatedAt
+│    todoistLabel? (optional, Todoist-Label „quest-…“), todoistOrder? (Task-IDs, eigene Reihenfolge),
+│    createdAt, updatedAt
 ├─ sessions/{sessionId}
 │    questId | null (null nur bei alten freien Sitzungen), title, start, end, pauses: [{ start, end }], note?, autoStopped,
 │    calendar?: { eventId, synced }   (fehlt = nie für den Sync vorgesehen; synced false = wird nachgeholt)

@@ -253,3 +253,9 @@
 - Proxy läuft unter https://todoist.quotespace.de/ (All-Inkl, Zielordner /todoist-proxy/public/, PHP 8.5); Repo-Variable TODOIST_PROXY_URL gesetzt (Jakob).
 - proxy/lib.php: curl_close entfernt (ab PHP 8.5 veraltet, sonst Warnung in der JSON-Antwort möglich).
 - Offen: Todoist-Aufgaben live auf iPhone und Mac prüfen (Label bei einer Quest eintragen); optional /impeccable doctor. (Ältere offene Punkte nicht geprüft, da CHANGELOG nicht gelesen wird.)
+
+## 2026-12-13 20:05 – Todoist: eigene Reihenfolge und erledigte Aufgaben in der Reflexion
+- Bearbeiten-Seite: neuer Abschnitt „Todoist-Aufgaben“ mit Pfeilen zum Umsortieren; gespeichert als `quests/{id}.todoistOrder` (Task-IDs). Quest-Seite zeigt diese Reihenfolge, neue Aufgaben dahinter nach Fälligkeit. Sortieren bewusst auf der Bearbeiten-Seite, weil die Quest-Seite laut Konzept nur Abhaken erlaubt.
+- Wochenreflexion: pro Quest die in der KW in Todoist abgehakten Aufgaben (Wochentag + Link); Quests mit erledigten Aufgaben erscheinen auch, wenn sie nicht aktiv sind.
+- Proxy: `?completed=1&since=&until=` (Todoist API v1 /tasks/completed/by_completion_date, max. 92 Tage), ql_group_tasks mit Modus „erledigt“, Tests erweitert. Frontend: todoist.ts (applyOrder, moveTask, useTodoist, fetchCompletedTasks), TaskStatus.tsx neu, sw.js v16; konzept.md, PRODUCT.md, proxy/README.md angepasst.
+- Offen: neue lib.php und public/index.php auf All-Inkl hochladen (vor dem Merge); danach Sortieren und Reflexion live auf iPhone und Mac testen, inkl. wiederkehrender Aufgaben in der Reflexion; optional /impeccable doctor. (Ältere offene Punkte nicht geprüft, da CHANGELOG nicht gelesen wird.)

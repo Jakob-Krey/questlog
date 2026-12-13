@@ -1,6 +1,6 @@
 // Service Worker: App-Shell offline verfügbar machen.
 // Firebase-/Google-Anfragen (andere Origins) werden nie abgefangen.
-const CACHE = 'questlog-v15';
+const CACHE = 'questlog-v16';
 const SHELL = ['/', '/quest', '/bearbeiten', '/sitzungen', '/auswertung', '/reflexion', '/einstellungen', '/manifest.webmanifest', '/icons/icon.svg'];
 
 self.addEventListener('install', (event) => {

@@ -1026,8 +1026,44 @@ main.focus {
 .task-due {
   font-size: 0.85rem;
 }
-label .hint {
+label .hint,
+p.hint {
   font-size: 0.8rem;
+}
+.todoist-order li {
+  padding: 2px 0;
+}
+.todoist-order a {
+  color: var(--text);
+  text-decoration: none;
+}
+.todoist-order a:hover {
+  text-decoration: underline;
+}
+/* Erledigte Todoist-Aufgaben in der Reflexion: Wochentag links, Text rechts. */
+.done-tasks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.done-tasks li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding: 3px 0;
+}
+.done-tasks .task-day {
+  flex: none;
+  width: 2.2em;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.done-tasks a {
+  color: var(--text);
+  text-decoration: none;
+}
+.done-tasks a:hover {
+  text-decoration: underline;
 }
 /* Ganze Zeile ist der Schalter zum Abhaken, ohne Button-Optik. */
 .tick,
