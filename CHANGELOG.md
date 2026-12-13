@@ -253,3 +253,19 @@
 - Proxy läuft unter https://todoist.quotespace.de/ (All-Inkl, Zielordner /todoist-proxy/public/, PHP 8.5); Repo-Variable TODOIST_PROXY_URL gesetzt (Jakob).
 - proxy/lib.php: curl_close entfernt (ab PHP 8.5 veraltet, sonst Warnung in der JSON-Antwort möglich).
 - Offen: Todoist-Aufgaben live auf iPhone und Mac prüfen (Label bei einer Quest eintragen); optional /impeccable doctor. (Ältere offene Punkte nicht geprüft, da CHANGELOG nicht gelesen wird.)
+
+## 2026-12-13 20:05 – Todoist: eigene Reihenfolge und erledigte Aufgaben in der Reflexion
+- Bearbeiten-Seite: neuer Abschnitt „Todoist-Aufgaben“ mit Pfeilen zum Umsortieren; gespeichert als `quests/{id}.todoistOrder` (Task-IDs). Quest-Seite zeigt diese Reihenfolge, neue Aufgaben dahinter nach Fälligkeit. Sortieren bewusst auf der Bearbeiten-Seite, weil die Quest-Seite laut Konzept nur Abhaken erlaubt.
+- Wochenreflexion: pro Quest die in der KW in Todoist abgehakten Aufgaben (Wochentag + Link); Quests mit erledigten Aufgaben erscheinen auch, wenn sie nicht aktiv sind.
+- Proxy: `?completed=1&since=&until=` (Todoist API v1 /tasks/completed/by_completion_date, max. 92 Tage), ql_group_tasks mit Modus „erledigt“, Tests erweitert. Frontend: todoist.ts (applyOrder, moveTask, useTodoist, fetchCompletedTasks), TaskStatus.tsx neu, sw.js v16; konzept.md, PRODUCT.md, proxy/README.md angepasst.
+- Offen: neue lib.php und public/index.php auf All-Inkl hochladen (vor dem Merge); danach Sortieren und Reflexion live auf iPhone und Mac testen, inkl. wiederkehrender Aufgaben in der Reflexion; optional /impeccable doctor. (Ältere offene Punkte nicht geprüft, da CHANGELOG nicht gelesen wird.)
+
+## 2026-12-13 20:40 – Todoist-Aufgaben nach Projekt gruppiert
+- Zuordnung bleibt per Label (Jakob, 2026-12-13); innerhalb einer Quest werden die Aufgaben nach ihrem Todoist-Projekt gruppiert, Überschrift nur bei mehr als einem Projekt. Gilt für Quest-Seite, Bearbeiten-Seite (Pfeile verschieben nur innerhalb des Projekts) und Reflexion.
+- Proxy liefert `projectId` und `project` (Namen über GET /api/v1/projects); todoist.ts: groupByProject, canMove, moveTask projektbezogen; TaskStatus.tsx: ProjectGroups; Styles; konzept.md, proxy/README.md.
+- Offen: neue lib.php und public/index.php auf All-Inkl hochladen, dann PR 2 mergen; danach Sortieren, Projektgruppen und Reflexion live auf iPhone und Mac testen, inkl. wiederkehrender Aufgaben in der Reflexion; optional /impeccable doctor. (Ältere offene Punkte nicht geprüft, da CHANGELOG nicht gelesen wird.)
+
+## 2026-12-13 20:47 – Reflexion: Sitzungen mit erledigten Aufgaben, frühere Reflexionen
+- Reflection.tsx: pro Quest die Sitzungen der Woche (inkl. laufendem Timer), darunter die in der Sitzung abgehakten Todoist-Aufgaben; übrige erledigte Aufgaben als „Außerhalb der Sitzungen erledigt“. Aufklappbar „Frühere Reflexionen (n)“, neueste zuerst. Quests mit Zeit in der Woche erscheinen jetzt auch, wenn sie nicht aktiv sind.
+- Neu src/lib/reflection.ts (sessionsWithTasks, pastReflections, weekLabel) + tests/unit/reflection.test.ts; db.ts: watchAllReflections statt watchReflections (alle Reflexionen einmal laden, kein neuer Index nötig); Styles; konzept.md. In PR 2, kein Proxy-Update nötig.
+- Offen: neue lib.php und public/index.php auf All-Inkl hochladen, dann PR 2 mergen; danach Sortieren, Projektgruppen, Reflexion (Sitzungen, Rückblick, erledigte Aufgaben inkl. wiederkehrender) live auf iPhone und Mac testen; optional /impeccable doctor. (Ältere offene Punkte nicht geprüft, da CHANGELOG nicht gelesen wird.)

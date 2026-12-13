@@ -1026,8 +1026,101 @@ main.focus {
 .task-due {
   font-size: 0.85rem;
 }
-label .hint {
+label .hint,
+p.hint {
   font-size: 0.8rem;
+}
+.todoist-order li {
+  padding: 2px 0;
+}
+.todoist-order a {
+  color: var(--text);
+  text-decoration: none;
+}
+.todoist-order a:hover {
+  text-decoration: underline;
+}
+/* Projekt-Überschrift innerhalb einer Aufgabenliste (nur bei mehreren Projekten). */
+.task-group + .task-group {
+  margin-top: 10px;
+}
+.task-project {
+  margin: 6px 0 2px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+/* Reflexion: Sitzungen der Woche, darunter die währenddessen abgehakten Aufgaben. */
+.week-sessions,
+.session-tasks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.week-sessions > li {
+  padding: 3px 0;
+}
+.session-line {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+.session-tasks {
+  margin: 2px 0 2px calc(2.2em + 10px);
+  padding-left: 12px;
+  background: linear-gradient(var(--track), var(--track)) left / 2px 100% no-repeat;
+}
+.session-tasks li {
+  padding: 2px 0;
+  font-size: 0.9rem;
+}
+.session-tasks a {
+  color: var(--text);
+  text-decoration: none;
+}
+.session-tasks a:hover {
+  text-decoration: underline;
+}
+/* Rückblick auf frühere Wochen, standardmäßig eingeklappt. */
+.past-reflections summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.past-reflections li {
+  padding: 6px 0;
+}
+.past-text {
+  margin: 2px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* Erledigte Todoist-Aufgaben in der Reflexion: Wochentag links, Text rechts. */
+.done-tasks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.done-tasks li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding: 3px 0;
+}
+.done-tasks .task-day {
+  flex: none;
+  width: 2.2em;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.done-tasks a {
+  color: var(--text);
+  text-decoration: none;
+}
+.done-tasks a:hover {
+  text-decoration: underline;
 }
 /* Ganze Zeile ist der Schalter zum Abhaken, ohne Button-Optik. */
 .tick,

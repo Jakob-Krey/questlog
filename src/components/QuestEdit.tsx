@@ -4,7 +4,19 @@ import { useLive } from '../lib/hooks';
 import { reportError } from '../lib/notify';
 import { pauseQuestTimer, resumeQuestTimer, startQuestTimer, stopRunningTimer } from '../lib/timerActions';
 import { formatDuration, workedMs } from '../lib/time';
-import { LABEL_PREFIX, normalizeLabel } from '../lib/todoist';
+import {
+  LABEL_PREFIX,
+  applyOrder,
+  canMove,
+  fetchQuestTasks,
+  moveTask,
+  normalizeLabel,
+  plainContent,
+  proxyUrl,
+  tasksForLabel,
+  useTodoist,
+} from '../lib/todoist';
+import TaskStatus, { ProjectGroups } from './TaskStatus';
 import { STATUS_LABEL, type Milestone, type Quest, type QuestStatus, type Session, type Step } from '../lib/types';
 import Icon from './Icon';
 import Loading from './Loading';
@@ -71,6 +83,7 @@ function QuestEdit({ uid, timer }: PageProps) {
 
       <QuestForm uid={uid} quest={quest} />
       <Milestones uid={uid} quest={quest} />
+      {proxyUrl && quest.todoistLabel && <TodoistOrder uid={uid} quest={quest} label={quest.todoistLabel} />}
 
       <section class="panel">
         <h2>Letzte Sitzungen</h2>
@@ -184,7 +197,7 @@ function QuestForm({ uid, quest }: { uid: string; quest: Quest }) {
           aria-describedby="todoist-label-hint"
         />
         <span id="todoist-label-hint" class="muted hint">
-          Offene Todoist-Aufgaben mit diesem Label erscheinen auf der Quest-Seite.
+          Offene Todoist-Aufgaben mit diesem Label erscheinen auf der Quest-Seite, erledigte in der Wochenreflexion.
         </span>
       </label>
       {error && (
@@ -381,5 +394,68 @@ function Steps({ milestone, onChange }: { milestone: Milestone; onChange: (steps
         </ol>
       )}
     </div>
+  );
+}
+
+/**
+ * Reihenfolge der offenen Todoist-Aufgaben dieser Quest festlegen (gilt nur in Questlog).
+ * Gespeichert werden die IDs der aktuell offenen Aufgaben; erledigte fallen dabei heraus.
+ */
+function TodoistOrder({ uid, quest, label }: { uid: string; quest: Quest; label: string }) {
+  const all = useTodoist(fetchQuestTasks, []);
+  const tasks = all && all !== 'error' ? applyOrder(tasksForLabel(all, label), quest.todoistOrder) : [];
+
+  const move = (i: number, delta: number) =>
+    updateQuest(uid, quest.id, { todoistOrder: moveTask(tasks, i, delta) }).catch((e) =>
+      reportError('Speichern der Reihenfolge', e),
+    );
+
+  return (
+    <section class="panel">
+      <h2>Todoist-Aufgaben</h2>
+      <p class="muted hint">Reihenfolge für die Quest-Seite, je Todoist-Projekt. Abhaken und Planen bleibt in Todoist.</p>
+      <TaskStatus all={all} label={label} empty={tasks.length === 0} />
+      {tasks.length > 0 && (
+        <ProjectGroups
+          tasks={tasks}
+          renderList={(group) => (
+            <ul class="plain todoist-order">
+              {group.map((t) => {
+                // Position in der Gesamtliste; verschoben wird nur innerhalb des Projekts.
+                const i = tasks.indexOf(t);
+                const name = plainContent(t.content);
+                return (
+                  <li key={t.id} class="milestone-row">
+                    <a href={t.url} target="_blank" rel="noopener noreferrer" class="task-text">
+                      {name}
+                    </a>
+                    <span class="row tight">
+                      <button
+                        class="icon"
+                        title="Nach oben"
+                        aria-label={`„${name}“ nach oben`}
+                        disabled={!canMove(tasks, i, -1)}
+                        onClick={() => move(i, -1)}
+                      >
+                        <Icon name="arrow-up" />
+                      </button>
+                      <button
+                        class="icon"
+                        title="Nach unten"
+                        aria-label={`„${name}“ nach unten`}
+                        disabled={!canMove(tasks, i, 1)}
+                        onClick={() => move(i, 1)}
+                      >
+                        <Icon name="arrow-down" />
+                      </button>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        />
+      )}
+    </section>
   );
 }

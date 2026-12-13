@@ -66,10 +66,22 @@ if (!hash_equals((string) $config['allowed_uid'], $uid)) {
     ql_fail(403, 'forbidden');
 }
 
+// ?completed=1&since=…&until=… liefert erledigte statt offener Aufgaben (für die Wochenreflexion).
+$completed = ($_GET['completed'] ?? '') === '1';
+if ($completed) {
+    try {
+        [$since, $until] = ql_parse_range((string) ($_GET['since'] ?? ''), (string) ($_GET['until'] ?? ''));
+    } catch (Throwable $e) {
+        ql_fail(400, 'range');
+    }
+}
+
+$token = (string) $config['todoist_token'];
 try {
-    $tasks = ql_todoist_tasks((string) $config['todoist_token']);
+    $tasks = $completed ? ql_todoist_completed($token, $since, $until) : ql_todoist_tasks($token);
+    $projects = ql_todoist_projects($token);
 } catch (Throwable $e) {
     ql_fail(502, 'todoist');
 }
 
-echo json_encode(['labels' => (object) ql_group_tasks($tasks), 'fetchedAt' => $now], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+echo json_encode(['labels' => (object) ql_group_tasks($tasks, $completed, $projects), 'fetchedAt' => $now], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);

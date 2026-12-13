@@ -6,6 +6,10 @@ declare(strict_types=1);
 
 const QL_CERTS_URL = 'https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com';
 const QL_TODOIST_TASKS_URL = 'https://api.todoist.com/api/v1/tasks';
+const QL_TODOIST_PROJECTS_URL = 'https://api.todoist.com/api/v1/projects';
+const QL_TODOIST_COMPLETED_URL = 'https://api.todoist.com/api/v1/tasks/completed/by_completion_date';
+/** Längster erlaubter Zeitraum für erledigte Aufgaben (Todoist erlaubt bis 3 Monate). */
+const QL_COMPLETED_MAX_RANGE = 92 * 86400;
 const QL_LABEL_PREFIX = 'quest-';
 
 function ql_b64url_decode(string $s): string|false
@@ -71,17 +75,23 @@ function ql_verify_firebase_token(string $jwt, array $certs, string $projectId, 
 }
 
 /**
- * Gruppiert offene Todoist-Aufgaben nach Labels mit Präfix „quest-“ (Labels in Kleinschreibung).
- * Eine Aufgabe mit zwei Quest-Labels erscheint bei beiden. Reihenfolge: Fälligkeit, ohne Datum zuletzt.
+ * Gruppiert Todoist-Aufgaben nach Labels mit Präfix „quest-“ (Labels in Kleinschreibung).
+ * Eine Aufgabe mit zwei Quest-Labels erscheint bei beiden.
+ * Offen (Standard): nur offene Aufgaben, Reihenfolge nach Fälligkeit, ohne Datum zuletzt.
+ * Erledigt ($completed): nur erledigte Aufgaben mit completedAt, Reihenfolge nach Erledigungszeit.
  *
- * @param list<array<string,mixed>> $tasks Aufgaben wie von GET /api/v1/tasks
+ * Jede Aufgabe trägt projectId und project (Projektname aus $projects, leer wenn unbekannt).
+ *
+ * @param list<array<string,mixed>> $tasks Aufgaben wie von GET /api/v1/tasks bzw. /tasks/completed/…
+ * @param array<string,string> $projects Projekt-ID => Name
  * @return array<string, list<array<string,mixed>>>
  */
-function ql_group_tasks(array $tasks): array
+function ql_group_tasks(array $tasks, bool $completed = false, array $projects = []): array
 {
     $groups = [];
     foreach ($tasks as $t) {
-        if (!empty($t['checked']) || !empty($t['completed_at']) || !empty($t['is_deleted'])) {
+        $done = !empty($t['checked']) || !empty($t['completed_at']);
+        if (!empty($t['is_deleted']) || $done !== $completed) {
             continue;
         }
         $id = (string) ($t['id'] ?? '');
@@ -99,8 +109,13 @@ function ql_group_tasks(array $tasks): array
                 'isRecurring' => (bool) ($due['is_recurring'] ?? false),
             ] : null,
             'url' => 'https://app.todoist.com/app/task/' . rawurlencode($id),
+            'projectId' => (string) ($t['project_id'] ?? ''),
+            'project' => $projects[(string) ($t['project_id'] ?? '')] ?? '',
             '_order' => (int) ($t['child_order'] ?? 0),
         ];
+        if ($completed) {
+            $item['completedAt'] = (string) ($t['completed_at'] ?? '');
+        }
         $seen = [];
         foreach ((array) ($t['labels'] ?? []) as $label) {
             $l = trim((string) $label);
@@ -113,7 +128,10 @@ function ql_group_tasks(array $tasks): array
         }
     }
     foreach ($groups as &$list) {
-        usort($list, function (array $a, array $b): int {
+        usort($list, function (array $a, array $b) use ($completed): int {
+            if ($completed) {
+                return strcmp($a['completedAt'], $b['completedAt']);
+            }
             $da = $a['due']['date'] ?? null;
             $db = $b['due']['date'] ?? null;
             if ($da !== $db) {
@@ -201,19 +219,66 @@ function ql_google_certs(string $cacheDir, int $now): array
     return $certs;
 }
 
+/**
+ * Zeitraum für erledigte Aufgaben aus den Query-Parametern since/until (ISO 8601, z. B. 2026-12-07T00:00:00Z).
+ * Gibt [since, until] als UTC-Zeitstempel zurück oder wirft bei ungültigem oder zu langem Zeitraum.
+ *
+ * @return array{0:int,1:int}
+ */
+function ql_parse_range(string $since, string $until): array
+{
+    $re = '/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/';
+    if (!preg_match($re, $since) || !preg_match($re, $until)) {
+        throw new RuntimeException('range');
+    }
+    $s = strtotime($since);
+    $u = strtotime($until);
+    if ($s === false || $u === false || $u <= $s || $u - $s > QL_COMPLETED_MAX_RANGE) {
+        throw new RuntimeException('range');
+    }
+    return [$s, $u];
+}
+
+/** Projektnamen (ID => Name) aller aktiven Projekte. */
+function ql_todoist_projects(string $token): array
+{
+    $map = [];
+    foreach (ql_todoist_paged(QL_TODOIST_PROJECTS_URL . '?limit=200', 'results', $token) as $p) {
+        if (isset($p['id'], $p['name'])) {
+            $map[(string) $p['id']] = (string) $p['name'];
+        }
+    }
+    return $map;
+}
+
 /** Alle offenen Aufgaben (paginiert) über die Todoist API v1. */
 function ql_todoist_tasks(string $token): array
+{
+    return ql_todoist_paged(QL_TODOIST_TASKS_URL . '?limit=200', 'results', $token);
+}
+
+/** Erledigte Aufgaben im Zeitraum (nach Erledigungszeit) über die Todoist API v1. */
+function ql_todoist_completed(string $token, int $since, int $until): array
+{
+    $url = QL_TODOIST_COMPLETED_URL . '?limit=200'
+        . '&since=' . rawurlencode(gmdate('Y-m-d\TH:i:s\Z', $since))
+        . '&until=' . rawurlencode(gmdate('Y-m-d\TH:i:s\Z', $until));
+    return ql_todoist_paged($url, 'items', $token);
+}
+
+/** Folgt next_cursor, bis alle Seiten geholt sind. */
+function ql_todoist_paged(string $baseUrl, string $key, string $token): array
 {
     $all = [];
     $cursor = null;
     for ($page = 0; $page < 50; $page++) {
-        $url = QL_TODOIST_TASKS_URL . '?limit=200' . ($cursor ? '&cursor=' . rawurlencode($cursor) : '');
+        $url = $baseUrl . ($cursor ? '&cursor=' . rawurlencode($cursor) : '');
         [$status, $body] = ql_http_get($url, ['Authorization: Bearer ' . $token]);
         $data = json_decode($body, true);
         if ($status !== 200 || !is_array($data)) {
             throw new RuntimeException('todoist ' . $status);
         }
-        foreach ((array) ($data['results'] ?? []) as $t) {
+        foreach ((array) ($data[$key] ?? []) as $t) {
             $all[] = $t;
         }
         $cursor = $data['next_cursor'] ?? null;

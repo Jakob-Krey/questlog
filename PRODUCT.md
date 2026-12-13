@@ -30,7 +30,7 @@ Gegenüber Toggl, Clockify & Co.:
 
 - Genutzt auf dem Mac (als installierte PWA im Dock) und auf dem Handy (Home-Bildschirm); der laufende Timer ist auf allen Geräten live sichtbar und überall stoppbar.
 - Typischer Ablauf: Quest-Timer starten, arbeiten, stoppen (optional mit Notiz); vergessene Sitzungen nachtragen oder korrigieren; wöchentlich Auswertung ansehen und Reflexion schreiben.
-- Todoist ist das separate Werkzeug für kleine Aufgaben. Questlog zeigt auf der Quest-Seite nur an, welche offenen Todoist-Aufgaben das Label der Quest tragen; abgehakt und geplant wird in Todoist.
+- Todoist ist das separate Werkzeug für kleine Aufgaben. Questlog zeigt auf der Quest-Seite die offenen Todoist-Aufgaben mit dem Label der Quest (in eigener Reihenfolge) und in der Wochenreflexion die in der Woche abgehakten; abgehakt und geplant wird in Todoist.
 
 ## Capabilities and Constraints
 
