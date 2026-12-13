@@ -1040,6 +1040,17 @@ p.hint {
 .todoist-order a:hover {
   text-decoration: underline;
 }
+/* Projekt-Überschrift innerhalb einer Aufgabenliste (nur bei mehreren Projekten). */
+.task-group + .task-group {
+  margin-top: 10px;
+}
+.task-project {
+  margin: 6px 0 2px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
 /* Erledigte Todoist-Aufgaben in der Reflexion: Wochentag links, Text rechts. */
 .done-tasks {
   list-style: none;

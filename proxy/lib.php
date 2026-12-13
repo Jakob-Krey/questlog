@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 const QL_CERTS_URL = 'https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com';
 const QL_TODOIST_TASKS_URL = 'https://api.todoist.com/api/v1/tasks';
+const QL_TODOIST_PROJECTS_URL = 'https://api.todoist.com/api/v1/projects';
 const QL_TODOIST_COMPLETED_URL = 'https://api.todoist.com/api/v1/tasks/completed/by_completion_date';
 /** Längster erlaubter Zeitraum für erledigte Aufgaben (Todoist erlaubt bis 3 Monate). */
 const QL_COMPLETED_MAX_RANGE = 92 * 86400;
@@ -79,10 +80,13 @@ function ql_verify_firebase_token(string $jwt, array $certs, string $projectId, 
  * Offen (Standard): nur offene Aufgaben, Reihenfolge nach Fälligkeit, ohne Datum zuletzt.
  * Erledigt ($completed): nur erledigte Aufgaben mit completedAt, Reihenfolge nach Erledigungszeit.
  *
+ * Jede Aufgabe trägt projectId und project (Projektname aus $projects, leer wenn unbekannt).
+ *
  * @param list<array<string,mixed>> $tasks Aufgaben wie von GET /api/v1/tasks bzw. /tasks/completed/…
+ * @param array<string,string> $projects Projekt-ID => Name
  * @return array<string, list<array<string,mixed>>>
  */
-function ql_group_tasks(array $tasks, bool $completed = false): array
+function ql_group_tasks(array $tasks, bool $completed = false, array $projects = []): array
 {
     $groups = [];
     foreach ($tasks as $t) {
@@ -105,6 +109,8 @@ function ql_group_tasks(array $tasks, bool $completed = false): array
                 'isRecurring' => (bool) ($due['is_recurring'] ?? false),
             ] : null,
             'url' => 'https://app.todoist.com/app/task/' . rawurlencode($id),
+            'projectId' => (string) ($t['project_id'] ?? ''),
+            'project' => $projects[(string) ($t['project_id'] ?? '')] ?? '',
             '_order' => (int) ($t['child_order'] ?? 0),
         ];
         if ($completed) {
@@ -231,6 +237,18 @@ function ql_parse_range(string $since, string $until): array
         throw new RuntimeException('range');
     }
     return [$s, $u];
+}
+
+/** Projektnamen (ID => Name) aller aktiven Projekte. */
+function ql_todoist_projects(string $token): array
+{
+    $map = [];
+    foreach (ql_todoist_paged(QL_TODOIST_PROJECTS_URL . '?limit=200', 'results', $token) as $p) {
+        if (isset($p['id'], $p['name'])) {
+            $map[(string) $p['id']] = (string) $p['name'];
+        }
+    }
+    return $map;
 }
 
 /** Alle offenen Aufgaben (paginiert) über die Todoist API v1. */

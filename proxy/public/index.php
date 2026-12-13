@@ -79,8 +79,9 @@ if ($completed) {
 $token = (string) $config['todoist_token'];
 try {
     $tasks = $completed ? ql_todoist_completed($token, $since, $until) : ql_todoist_tasks($token);
+    $projects = ql_todoist_projects($token);
 } catch (Throwable $e) {
     ql_fail(502, 'todoist');
 }
 
-echo json_encode(['labels' => (object) ql_group_tasks($tasks, $completed), 'fetchedAt' => $now], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+echo json_encode(['labels' => (object) ql_group_tasks($tasks, $completed, $projects), 'fetchedAt' => $now], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);

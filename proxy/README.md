@@ -38,7 +38,8 @@ Cache) liefert der Webserver nie aus; index.php liest es direkt von der Platte.
 ```json
 { "labels": { "quest-studium": [ { "id": "123", "content": "…", "priority": 1,
   "due": { "date": "2026-12-12", "string": "morgen", "isRecurring": false },
-  "url": "https://app.todoist.com/app/task/123" } ] }, "fetchedAt": 1765465200 }
+  "url": "https://app.todoist.com/app/task/123",
+  "projectId": "6X…", "project": "Studium" } ] }, "fetchedAt": 1765465200 }
 ```
 
 Fehler: 401 (kein/ungültiges Token), 403 (fremde uid oder Origin), 502 (Todoist/Google nicht erreichbar).

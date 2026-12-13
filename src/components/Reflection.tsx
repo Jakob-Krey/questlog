@@ -7,6 +7,7 @@ import { formatDuration, isoWeek, periodRange } from '../lib/time';
 import { fetchCompletedTasks, plainContent, proxyUrl, tasksForLabel, useTodoist, type TodoistTask } from '../lib/todoist';
 import type { Quest, Reflection as R, Session } from '../lib/types';
 import Loading from './Loading';
+import { ProjectGroups } from './TaskStatus';
 import PeriodNav from './PeriodNav';
 import Shell, { type PageProps } from './Shell';
 
@@ -130,16 +131,21 @@ function DoneTasks({ tasks }: { tasks: TodoistTask[] | 'error' | undefined }) {
   return (
     <div>
       <p class="muted hint">Erledigt in Todoist ({tasks.length})</p>
-      <ul class="done-tasks">
-        {tasks.map((t) => (
-          <li key={`${t.id}_${t.completedAt}`}>
-            <span class="muted task-day">{t.completedAt ? dayFmt.format(new Date(t.completedAt)).replace('.', '') : ''}</span>
-            <a href={t.url} target="_blank" rel="noopener noreferrer">
-              {plainContent(t.content)}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <ProjectGroups
+        tasks={tasks}
+        renderList={(group) => (
+          <ul class="done-tasks">
+            {group.map((t) => (
+              <li key={`${t.id}_${t.completedAt}`}>
+                <span class="muted task-day">{t.completedAt ? dayFmt.format(new Date(t.completedAt)).replace('.', '') : ''}</span>
+                <a href={t.url} target="_blank" rel="noopener noreferrer">
+                  {plainContent(t.content)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      />
     </div>
   );
 }

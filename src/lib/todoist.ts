@@ -10,6 +10,9 @@ export interface TodoistTask {
   priority: number;
   due: { date: string; string: string; isRecurring: boolean } | null;
   url: string;
+  /** Todoist-Projekt der Aufgabe (leer, wenn unbekannt). */
+  projectId?: string;
+  project?: string;
   /** Nur bei erledigten Aufgaben: Zeitpunkt des Abhakens (ISO 8601). */
   completedAt?: string;
 }
@@ -55,13 +58,43 @@ export function applyOrder(tasks: TodoistTask[], order: string[] | undefined): T
   return [...known, ...tasks.filter((t) => !pos.has(t.id))];
 }
 
-/** Verschiebt die Aufgabe an Position i um delta und gibt die neue ID-Reihenfolge zurück. */
+/**
+ * Verschiebt die Aufgabe an Position i um einen Platz (delta ±1) innerhalb ihres Projekts
+ * und gibt die neue ID-Reihenfolge zurück. Ohne Nachbarn im selben Projekt bleibt alles gleich.
+ */
 export function moveTask(tasks: TodoistTask[], i: number, delta: number): string[] {
   const ids = tasks.map((t) => t.id);
-  const j = i + delta;
-  if (j < 0 || j >= ids.length) return ids;
+  const key = projectKey(tasks[i]);
+  let j = i + delta;
+  while (j >= 0 && j < tasks.length && projectKey(tasks[j]) !== key) j += delta;
+  if (j < 0 || j >= tasks.length) return ids;
   [ids[i], ids[j]] = [ids[j], ids[i]];
   return ids;
+}
+
+/** Ob die Aufgabe an Position i im eigenen Projekt nach oben (-1) bzw. unten (+1) rücken kann. */
+export function canMove(tasks: TodoistTask[], i: number, delta: number): boolean {
+  return moveTask(tasks, i, delta).some((id, k) => id !== tasks[k].id);
+}
+
+const projectKey = (t: TodoistTask | undefined) => t?.projectId || t?.project || '';
+
+export interface ProjectGroup {
+  /** Projektname; leer, wenn Todoist ihn nicht liefert (z. B. archiviertes Projekt). */
+  project: string;
+  tasks: TodoistTask[];
+}
+
+/** Gruppiert nach Todoist-Projekt; Gruppen in der Reihenfolge ihres ersten Auftretens, Aufgaben behalten ihre Reihenfolge. */
+export function groupByProject(tasks: TodoistTask[]): ProjectGroup[] {
+  const groups = new Map<string, ProjectGroup>();
+  for (const t of tasks) {
+    const key = projectKey(t);
+    let g = groups.get(key);
+    if (!g) groups.set(key, (g = { project: t.project ?? '', tasks: [] }));
+    g.tasks.push(t);
+  }
+  return [...groups.values()];
 }
 
 async function request(params = ''): Promise<TasksByLabel> {

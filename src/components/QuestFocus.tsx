@@ -9,7 +9,7 @@ import { applyOrder, fetchQuestTasks, plainContent, proxyUrl, tasksForLabel, use
 import type { Quest, Session } from '../lib/types';
 import Icon from './Icon';
 import Loading from './Loading';
-import TaskStatus from './TaskStatus';
+import TaskStatus, { ProjectGroups } from './TaskStatus';
 import Shell, { type PageProps } from './Shell';
 
 export default function QuestFocusPage() {
@@ -222,7 +222,7 @@ function Tick({
 
 /**
  * Offene Todoist-Aufgaben mit dem Label der Quest, nur zur Anzeige (abgehakt wird in Todoist).
- * Reihenfolge wie auf der Bearbeiten-Seite festgelegt; neue Aufgaben stehen dahinter.
+ * Gruppiert nach Todoist-Projekt; Reihenfolge wie auf der Bearbeiten-Seite, neue Aufgaben dahinter.
  */
 function TodoistTasks({ label, order }: { label: string; order?: string[] }) {
   const all = useTodoist(fetchQuestTasks, []);
@@ -232,16 +232,21 @@ function TodoistTasks({ label, order }: { label: string; order?: string[] }) {
       <h2>Aufgaben</h2>
       <TaskStatus all={all} label={label} empty={tasks.length === 0} />
       {tasks.length > 0 && (
-        <ul class="focus-tasks">
-          {tasks.map((t) => (
-            <li key={t.id}>
-              <a href={t.url} target="_blank" rel="noopener noreferrer">
-                <span class="task-text">{plainContent(t.content)}</span>
-                {t.due && <span class="muted task-due">{t.due.string || t.due.date}</span>}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <ProjectGroups
+          tasks={tasks}
+          renderList={(group) => (
+            <ul class="focus-tasks">
+              {group.map((t) => (
+                <li key={t.id}>
+                  <a href={t.url} target="_blank" rel="noopener noreferrer">
+                    <span class="task-text">{plainContent(t.content)}</span>
+                    {t.due && <span class="muted task-due">{t.due.string || t.due.date}</span>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        />
       )}
     </section>
   );

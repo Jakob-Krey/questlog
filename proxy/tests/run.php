@@ -65,6 +65,12 @@ check('sortiert nach Fälligkeit, ohne Datum zuletzt', array_column($g['quest-st
 check('Aufgabe mit zwei Quest-Labels in beiden', array_column($g['quest-selbststaendigkeit'], 'id') === ['3']);
 check('Link zur Aufgabe', $g['quest-studium'][0]['url'] === 'https://app.todoist.com/app/task/3');
 check('Fälligkeit übernommen', $g['quest-studium'][0]['due'] === ['date' => '2026-12-12', 'string' => 'morgen', 'isRecurring' => true]);
+$pg = ql_group_tasks([
+    ['id' => '1', 'content' => 'A', 'labels' => ['quest-x'], 'project_id' => 'p1'],
+    ['id' => '2', 'content' => 'B', 'labels' => ['quest-x'], 'project_id' => 'p9'],
+], false, ['p1' => 'Studium']);
+check('Projektname übernommen', $pg['quest-x'][0]['project'] === 'Studium' && $pg['quest-x'][0]['projectId'] === 'p1');
+check('unbekanntes Projekt leer', $pg['quest-x'][1]['project'] === '');
 check('keine internen Felder', !array_key_exists('_order', $g['quest-studium'][0]));
 
 $c = ql_group_tasks([
