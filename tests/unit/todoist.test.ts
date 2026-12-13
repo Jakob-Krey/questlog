@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../src/lib/firebase', () => ({ auth: { currentUser: null } }));
 
-const { applyOrder, canMove, groupByProject, moveTask, normalizeLabel, plainContent, tasksForLabel } = await import('../../src/lib/todoist');
+const { applyOrder, canMove, groupByProject, moveTask, normalizeLabel, plainContent, reorderTask, tasksForLabel } = await import('../../src/lib/todoist');
 
 describe('normalizeLabel', () => {
   it('leer bleibt leer', () => expect(normalizeLabel('  ')).toBe(''));
@@ -44,7 +44,7 @@ describe('applyOrder / moveTask', () => {
 describe('Projekte', () => {
   const t = (id: string, p: string) => ({ id, content: id, priority: 1, due: null, url: '', projectId: p, project: p.toUpperCase() });
   const tasks = [t('a', 'x'), t('b', 'y'), t('c', 'x'), t('d', 'y')];
-  it('gruppiert nach erstem Auftreten', () =>
+  it('gruppiert alphabetisch nach Projekt', () =>
     expect(groupByProject(tasks).map((g) => [g.project, g.tasks.map((x) => x.id)])).toEqual([
       ['X', ['a', 'c']],
       ['Y', ['b', 'd']],
@@ -55,4 +55,12 @@ describe('Projekte', () => {
     expect(canMove(tasks, 1, -1)).toBe(false);
     expect(canMove(tasks, 1, 1)).toBe(true);
   });
+});
+
+describe('reorderTask', () => {
+  const t = (id: string, p: string) => ({ id, content: id, priority: 1, due: null, url: '', projectId: p });
+  const tasks = [t('a', 'x'), t('b', 'x'), t('c', 'y'), t('d', 'x')];
+  it('nach unten an die Stelle des Ziels', () => expect(reorderTask(tasks, 'a', 'd')).toEqual(['b', 'c', 'd', 'a']));
+  it('nach oben an die Stelle des Ziels', () => expect(reorderTask(tasks, 'd', 'a')).toEqual(['d', 'a', 'b', 'c']));
+  it('nicht über Projektgrenzen', () => expect(reorderTask(tasks, 'a', 'c')).toEqual(['a', 'b', 'c', 'd']));
 });

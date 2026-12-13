@@ -7,16 +7,15 @@ import { formatDuration, workedMs } from '../lib/time';
 import {
   LABEL_PREFIX,
   applyOrder,
-  canMove,
+  fetchCompletedTasks,
   fetchQuestTasks,
-  moveTask,
   normalizeLabel,
-  plainContent,
   proxyUrl,
   tasksForLabel,
   useTodoist,
 } from '../lib/todoist';
-import TaskStatus, { ProjectGroups } from './TaskStatus';
+import TaskOrderList from './TaskOrderList';
+import TaskStatus from './TaskStatus';
 import { STATUS_LABEL, type Milestone, type Quest, type QuestStatus, type Session, type Step } from '../lib/types';
 import Icon from './Icon';
 import Loading from './Loading';
@@ -401,61 +400,28 @@ function Steps({ milestone, onChange }: { milestone: Milestone; onChange: (steps
  * Reihenfolge der offenen Todoist-Aufgaben dieser Quest festlegen (gilt nur in Questlog).
  * Gespeichert werden die IDs der aktuell offenen Aufgaben; erledigte fallen dabei heraus.
  */
+const DONE_DAYS = 30;
+
 function TodoistOrder({ uid, quest, label }: { uid: string; quest: Quest; label: string }) {
   const all = useTodoist(fetchQuestTasks, []);
+  // Zuletzt erledigte Aufgaben (30 Tage), nur zur Anzeige; der Zeitraum wird beim Öffnen festgelegt.
+  const [since] = useState(() => Date.now() - DONE_DAYS * 86_400_000);
+  const completed = useTodoist(() => fetchCompletedTasks(since, Date.now() + 60_000), []);
   const tasks = all && all !== 'error' ? applyOrder(tasksForLabel(all, label), quest.todoistOrder) : [];
-
-  const move = (i: number, delta: number) =>
-    updateQuest(uid, quest.id, { todoistOrder: moveTask(tasks, i, delta) }).catch((e) =>
-      reportError('Speichern der Reihenfolge', e),
-    );
+  const done =
+    completed && completed !== 'error'
+      ? [...tasksForLabel(completed, label)].sort((a, b) => (b.completedAt ?? '').localeCompare(a.completedAt ?? ''))
+      : [];
 
   return (
     <section class="panel">
       <h2>Todoist-Aufgaben</h2>
-      <p class="muted hint">Reihenfolge für die Quest-Seite, je Todoist-Projekt. Abhaken und Planen bleibt in Todoist.</p>
-      <TaskStatus all={all} label={label} empty={tasks.length === 0} />
-      {tasks.length > 0 && (
-        <ProjectGroups
-          tasks={tasks}
-          renderList={(group) => (
-            <ul class="plain todoist-order">
-              {group.map((t) => {
-                // Position in der Gesamtliste; verschoben wird nur innerhalb des Projekts.
-                const i = tasks.indexOf(t);
-                const name = plainContent(t.content);
-                return (
-                  <li key={t.id} class="milestone-row">
-                    <a href={t.url} target="_blank" rel="noopener noreferrer" class="task-text">
-                      {name}
-                    </a>
-                    <span class="row tight">
-                      <button
-                        class="icon"
-                        title="Nach oben"
-                        aria-label={`„${name}“ nach oben`}
-                        disabled={!canMove(tasks, i, -1)}
-                        onClick={() => move(i, -1)}
-                      >
-                        <Icon name="arrow-up" />
-                      </button>
-                      <button
-                        class="icon"
-                        title="Nach unten"
-                        aria-label={`„${name}“ nach unten`}
-                        disabled={!canMove(tasks, i, 1)}
-                        onClick={() => move(i, 1)}
-                      >
-                        <Icon name="arrow-down" />
-                      </button>
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        />
-      )}
+      <p class="muted hint">
+        Am Griff ziehen, um die Reihenfolge für die Quest-Seite festzulegen (je Todoist-Projekt). Erledigte der letzten{' '}
+        {DONE_DAYS} Tage stehen durchgestrichen darunter. Abhaken und Planen bleibt in Todoist.
+      </p>
+      <TaskStatus all={all} label={label} empty={tasks.length === 0 && done.length === 0} />
+      {(tasks.length > 0 || done.length > 0) && <TaskOrderList uid={uid} questId={quest.id} tasks={tasks} done={done} />}
     </section>
   );
 }

@@ -72,6 +72,20 @@ export function moveTask(tasks: TodoistTask[], i: number, delta: number): string
   return ids;
 }
 
+/**
+ * Drag and Drop: setzt die Aufgabe `fromId` an die Stelle von `toId` (nur innerhalb desselben Projekts)
+ * und gibt die neue ID-Reihenfolge zurück.
+ */
+export function reorderTask(tasks: TodoistTask[], fromId: string, toId: string): string[] {
+  const ids = tasks.map((t) => t.id);
+  const from = ids.indexOf(fromId);
+  const to = ids.indexOf(toId);
+  if (from < 0 || to < 0 || from === to || projectKey(tasks[from]) !== projectKey(tasks[to])) return ids;
+  ids.splice(from, 1);
+  ids.splice(to, 0, fromId);
+  return ids;
+}
+
 /** Ob die Aufgabe an Position i im eigenen Projekt nach oben (-1) bzw. unten (+1) rücken kann. */
 export function canMove(tasks: TodoistTask[], i: number, delta: number): boolean {
   return moveTask(tasks, i, delta).some((id, k) => id !== tasks[k].id);
@@ -85,7 +99,10 @@ export interface ProjectGroup {
   tasks: TodoistTask[];
 }
 
-/** Gruppiert nach Todoist-Projekt; Gruppen in der Reihenfolge ihres ersten Auftretens, Aufgaben behalten ihre Reihenfolge. */
+/**
+ * Gruppiert nach Todoist-Projekt; Gruppen alphabetisch (ohne Namen zuletzt), damit sie beim Umsortieren
+ * nicht springen. Aufgaben behalten ihre Reihenfolge.
+ */
 export function groupByProject(tasks: TodoistTask[]): ProjectGroup[] {
   const groups = new Map<string, ProjectGroup>();
   for (const t of tasks) {
@@ -94,7 +111,9 @@ export function groupByProject(tasks: TodoistTask[]): ProjectGroup[] {
     if (!g) groups.set(key, (g = { project: t.project ?? '', tasks: [] }));
     g.tasks.push(t);
   }
-  return [...groups.values()];
+  return [...groups.values()].sort((a, b) =>
+    !a.project ? 1 : !b.project ? -1 : a.project.localeCompare(b.project, 'de'),
+  );
 }
 
 async function request(params = ''): Promise<TasksByLabel> {
