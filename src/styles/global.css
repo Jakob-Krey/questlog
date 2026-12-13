@@ -1030,33 +1030,64 @@ label .hint,
 p.hint {
   font-size: 0.8rem;
 }
-.todoist-order li {
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   padding: 2px 0;
+  border-radius: 8px;
+}
+.task-row .task-text {
+  flex: 1;
+  min-width: 0;
+}
+/* Griff zum Ziehen: eigene Touch-Geste, damit die Seite beim Ziehen nicht scrollt. */
+.drag-handle,
+.drag-handle:hover:not(:disabled),
+.panel button.drag-handle,
+.panel button.drag-handle:hover:not(:disabled) {
+  background: none;
+}
+.drag-handle {
+  flex: none;
+  padding: 8px;
+  margin: -4px 0;
+  color: var(--muted);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.drag-handle:hover {
+  color: var(--text);
+}
+.task-row.is-dragging {
+  background: var(--surface-3);
+}
+.task-row.is-dragging .drag-handle {
+  cursor: grabbing;
+  color: var(--text);
+}
+.task-row.is-done .task-text {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.task-check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin: 0 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-text);
 }
 .todoist-order a {
   color: var(--text);
   text-decoration: none;
 }
 .todoist-order a:hover {
-  text-decoration: underline;
-}
-/* Kopfzeile eines Abschnitts mit kleiner Textaktion rechts (z. B. „Sortieren“). */
-.section-head {
-  align-items: baseline;
-}
-.section-head h2 {
-  margin-bottom: 8px;
-}
-.link-button,
-.link-button:hover:not(:disabled) {
-  background: none;
-}
-.link-button {
-  padding: 4px 0;
-  color: var(--accent);
-  font-weight: 500;
-}
-.link-button:hover:not(:disabled) {
   text-decoration: underline;
 }
 /* Projekt-Überschrift innerhalb einer Aufgabenliste (nur bei mehreren Projekten). */

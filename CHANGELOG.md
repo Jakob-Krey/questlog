@@ -274,3 +274,9 @@
 - Jakob hat das Sortieren auf der Quest-Seite erwartet (bisher nur Bearbeiten-Seite). Jetzt „Sortieren“ neben „Aufgaben“, blendet Pfeile ein, „Fertig“ blendet sie wieder aus; die Seite bleibt sonst ablenkungsfrei.
 - Neu TaskOrderList.tsx (gemeinsam für Quest- und Bearbeiten-Seite), QuestFocus.tsx, QuestEdit.tsx, Styles (.link-button, .section-head), sw.js v17, konzept.md.
 - Offen: nach dem Merge Sortieren, Projektgruppen und Reflexion (Sitzungen, Rückblick, erledigte Aufgaben inkl. wiederkehrender) live auf iPhone und Mac testen; optional /impeccable doctor. (Ältere offene Punkte nicht geprüft, da CHANGELOG nicht gelesen wird.)
+
+## 2026-12-13 22:12 – Todoist-Sortierung per Drag and Drop auf der Bearbeiten-Seite, erledigte dort sichtbar
+- Jakob: Sortieren doch nur auf der Bearbeiten-Seite (Quest-Seite-Variante aus dem vorigen Eintrag wieder entfernt, nie live), dafür per Drag and Drop; erledigte Todos sollen dort auch erscheinen.
+- TaskOrderList.tsx: Griff (Icon „grip“) mit Pointer Events, Fenster-Listener statt Pointer-Capture (Zeile wandert beim Ziehen durchs DOM), touch-action none für iPhone; Tastatur: Pfeiltasten am Griff. Nur innerhalb des Projekts (reorderTask). Erledigte der letzten 30 Tage durchgestrichen mit Datum, nicht verschiebbar. Projektgruppen jetzt alphabetisch, damit sie beim Ziehen nicht springen.
+- Mit Playwright (Maus und iPhone-Touch) an einer temporären Testseite geprüft. Dateien: TaskOrderList.tsx, QuestEdit.tsx, Icon.tsx, todoist.ts (+Tests), global.css, konzept.md, sw.js v17.
+- Offen: nach dem Merge Drag and Drop auf iPhone und Mac testen, dazu Projektgruppen und Reflexion (Sitzungen, Rückblick, erledigte inkl. wiederkehrender); optional /impeccable doctor. (Ältere offene Punkte nicht geprüft, da CHANGELOG nicht gelesen wird.)
