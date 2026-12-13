@@ -1031,6 +1031,7 @@ p.hint {
   font-size: 0.8rem;
 }
 .task-row {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1061,12 +1062,74 @@ p.hint {
 .drag-handle:hover {
   color: var(--text);
 }
-.task-row.is-dragging {
+/* Beim Sortieren: alter Platz bleibt als Lücke, Text nicht markierbar. */
+.task-sorting,
+.task-sorting * {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grabbing;
+}
+.task-row.is-placeholder {
   background: var(--surface-3);
 }
-.task-row.is-dragging .drag-handle {
-  cursor: grabbing;
+.task-row.is-placeholder > * {
+  visibility: hidden;
+}
+/* Einfügelinie mit Punkt links, wie in Todoist. */
+.task-row.drop-before::before,
+.task-row.drop-after::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 1px;
+  pointer-events: none;
+}
+.task-row.drop-before::before {
+  top: -2px;
+}
+.task-row.drop-after::after {
+  bottom: -2px;
+}
+.task-row.drop-before .drag-handle::before,
+.task-row.drop-after .drag-handle::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+  visibility: visible;
+}
+.task-row.drop-before .drag-handle::before {
+  top: -6px;
+}
+.task-row.drop-after .drag-handle::after {
+  bottom: -6px;
+}
+/* Angehobene Aufgabe folgt dem Zeiger. */
+.task-ghost {
+  position: fixed;
+  z-index: 50;
+  padding: 6px 8px 6px 0;
+  background: var(--surface-3);
+  border-radius: 10px;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+  transform: rotate(-0.6deg);
+}
+.task-ghost .drag-handle {
   color: var(--text);
+}
+.task-ghost .task-text {
+  color: var(--text);
+  text-decoration: none;
 }
 .task-row.is-done .task-text {
   color: var(--muted);

@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../src/lib/firebase', () => ({ auth: { currentUser: null } }));
 
-const { applyOrder, canMove, groupByProject, moveTask, normalizeLabel, plainContent, reorderTask, tasksForLabel } = await import('../../src/lib/todoist');
+const { applyOrder, canMove, groupByProject, moveTask, normalizeLabel, plainContent, placeTask, tasksForLabel } = await import('../../src/lib/todoist');
 
 describe('normalizeLabel', () => {
   it('leer bleibt leer', () => expect(normalizeLabel('  ')).toBe(''));
@@ -57,10 +57,12 @@ describe('Projekte', () => {
   });
 });
 
-describe('reorderTask', () => {
+describe('placeTask', () => {
   const t = (id: string, p: string) => ({ id, content: id, priority: 1, due: null, url: '', projectId: p });
   const tasks = [t('a', 'x'), t('b', 'x'), t('c', 'y'), t('d', 'x')];
-  it('nach unten an die Stelle des Ziels', () => expect(reorderTask(tasks, 'a', 'd')).toEqual(['b', 'c', 'd', 'a']));
-  it('nach oben an die Stelle des Ziels', () => expect(reorderTask(tasks, 'd', 'a')).toEqual(['d', 'a', 'b', 'c']));
-  it('nicht über Projektgrenzen', () => expect(reorderTask(tasks, 'a', 'c')).toEqual(['a', 'b', 'c', 'd']));
+  it('vor ein Ziel weiter unten', () => expect(placeTask(tasks, 'a', 'd')).toEqual(['b', 'c', 'a', 'd']));
+  it('vor ein Ziel weiter oben', () => expect(placeTask(tasks, 'd', 'a')).toEqual(['d', 'a', 'b', 'c']));
+  it('ans Ende des Projekts', () => expect(placeTask(tasks, 'a', null)).toEqual(['b', 'c', 'd', 'a']));
+  it('nicht über Projektgrenzen', () => expect(placeTask(tasks, 'a', 'c')).toEqual(['a', 'b', 'c', 'd']));
+  it('vor sich selbst ändert nichts', () => expect(placeTask(tasks, 'b', 'b')).toEqual(['a', 'b', 'c', 'd']));
 });

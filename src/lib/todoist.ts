@@ -73,17 +73,28 @@ export function moveTask(tasks: TodoistTask[], i: number, delta: number): string
 }
 
 /**
- * Drag and Drop: setzt die Aufgabe `fromId` an die Stelle von `toId` (nur innerhalb desselben Projekts)
- * und gibt die neue ID-Reihenfolge zurück.
+ * Drag and Drop: setzt die Aufgabe `fromId` vor `beforeId` bzw. ans Ende ihres Projekts (`beforeId` null)
+ * und gibt die neue ID-Reihenfolge zurück. Über Projektgrenzen hinweg passiert nichts.
  */
-export function reorderTask(tasks: TodoistTask[], fromId: string, toId: string): string[] {
+export function placeTask(tasks: TodoistTask[], fromId: string, beforeId: string | null): string[] {
   const ids = tasks.map((t) => t.id);
-  const from = ids.indexOf(fromId);
-  const to = ids.indexOf(toId);
-  if (from < 0 || to < 0 || from === to || projectKey(tasks[from]) !== projectKey(tasks[to])) return ids;
-  ids.splice(from, 1);
-  ids.splice(to, 0, fromId);
-  return ids;
+  const from = tasks.find((t) => t.id === fromId);
+  if (!from || beforeId === fromId) return ids;
+  const key = projectKey(from);
+  if (beforeId !== null) {
+    const before = tasks.find((t) => t.id === beforeId);
+    if (!before || projectKey(before) !== key) return ids;
+  }
+  const rest = tasks.filter((t) => t.id !== fromId);
+  let at: number;
+  if (beforeId !== null) at = rest.findIndex((t) => t.id === beforeId);
+  else {
+    const last = rest.map((t) => projectKey(t)).lastIndexOf(key);
+    at = last < 0 ? rest.length : last + 1;
+  }
+  const out = rest.map((t) => t.id);
+  out.splice(at, 0, fromId);
+  return out;
 }
 
 /** Ob die Aufgabe an Position i im eigenen Projekt nach oben (-1) bzw. unten (+1) rücken kann. */
@@ -91,7 +102,8 @@ export function canMove(tasks: TodoistTask[], i: number, delta: number): boolean
   return moveTask(tasks, i, delta).some((id, k) => id !== tasks[k].id);
 }
 
-const projectKey = (t: TodoistTask | undefined) => t?.projectId || t?.project || '';
+/** Schlüssel des Todoist-Projekts einer Aufgabe (ID, sonst Name). */
+export const projectKey = (t: TodoistTask | undefined) => t?.projectId || t?.project || '';
 
 export interface ProjectGroup {
   /** Projektname; leer, wenn Todoist ihn nicht liefert (z. B. archiviertes Projekt). */
