@@ -9,6 +9,7 @@ import { applyOrder, fetchQuestTasks, plainContent, proxyUrl, tasksForLabel, use
 import type { Quest, Session } from '../lib/types';
 import Icon from './Icon';
 import Loading from './Loading';
+import TaskOrderList from './TaskOrderList';
 import TaskStatus, { ProjectGroups } from './TaskStatus';
 import Shell, { type PageProps } from './Shell';
 
@@ -146,7 +147,7 @@ function QuestFocus({ uid, timer }: PageProps) {
         </section>
       )}
 
-      {proxyUrl && quest.todoistLabel && <TodoistTasks label={quest.todoistLabel} order={quest.todoistOrder} />}
+      {proxyUrl && quest.todoistLabel && <TodoistTasks uid={uid} questId={quest.id} label={quest.todoistLabel} order={quest.todoistOrder} />}
 
       {current && timer ? (
         <form
@@ -222,16 +223,25 @@ function Tick({
 
 /**
  * Offene Todoist-Aufgaben mit dem Label der Quest, nur zur Anzeige (abgehakt wird in Todoist).
- * Gruppiert nach Todoist-Projekt; Reihenfolge wie auf der Bearbeiten-Seite, neue Aufgaben dahinter.
+ * Gruppiert nach Todoist-Projekt; „Sortieren“ blendet Pfeile ein (auch während der Timer läuft), neue Aufgaben stehen hinten.
  */
-function TodoistTasks({ label, order }: { label: string; order?: string[] }) {
+function TodoistTasks({ uid, questId, label, order }: { uid: string; questId: string; label: string; order?: string[] }) {
   const all = useTodoist(fetchQuestTasks, []);
+  const [sorting, setSorting] = useState(false);
   const tasks = all && all !== 'error' ? applyOrder(tasksForLabel(all, label), order) : [];
   return (
     <section aria-busy={all === undefined}>
-      <h2>Aufgaben</h2>
+      <div class="row spread section-head">
+        <h2>Aufgaben</h2>
+        {tasks.length > 1 && (
+          <button type="button" class="link-button" aria-pressed={sorting} onClick={() => setSorting(!sorting)}>
+            {sorting ? 'Fertig' : 'Sortieren'}
+          </button>
+        )}
+      </div>
       <TaskStatus all={all} label={label} empty={tasks.length === 0} />
-      {tasks.length > 0 && (
+      {sorting && tasks.length > 0 && <TaskOrderList uid={uid} questId={questId} tasks={tasks} />}
+      {!sorting && tasks.length > 0 && (
         <ProjectGroups
           tasks={tasks}
           renderList={(group) => (

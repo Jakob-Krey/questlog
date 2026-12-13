@@ -269,3 +269,8 @@
 - Reflection.tsx: pro Quest die Sitzungen der Woche (inkl. laufendem Timer), darunter die in der Sitzung abgehakten Todoist-Aufgaben; übrige erledigte Aufgaben als „Außerhalb der Sitzungen erledigt“. Aufklappbar „Frühere Reflexionen (n)“, neueste zuerst. Quests mit Zeit in der Woche erscheinen jetzt auch, wenn sie nicht aktiv sind.
 - Neu src/lib/reflection.ts (sessionsWithTasks, pastReflections, weekLabel) + tests/unit/reflection.test.ts; db.ts: watchAllReflections statt watchReflections (alle Reflexionen einmal laden, kein neuer Index nötig); Styles; konzept.md. In PR 2, kein Proxy-Update nötig.
 - Offen: neue lib.php und public/index.php auf All-Inkl hochladen, dann PR 2 mergen; danach Sortieren, Projektgruppen, Reflexion (Sitzungen, Rückblick, erledigte Aufgaben inkl. wiederkehrender) live auf iPhone und Mac testen; optional /impeccable doctor. (Ältere offene Punkte nicht geprüft, da CHANGELOG nicht gelesen wird.)
+
+## 2026-12-13 22:06 – Todoist-Aufgaben direkt auf der Quest-Seite sortieren
+- Jakob hat das Sortieren auf der Quest-Seite erwartet (bisher nur Bearbeiten-Seite). Jetzt „Sortieren“ neben „Aufgaben“, blendet Pfeile ein, „Fertig“ blendet sie wieder aus; die Seite bleibt sonst ablenkungsfrei.
+- Neu TaskOrderList.tsx (gemeinsam für Quest- und Bearbeiten-Seite), QuestFocus.tsx, QuestEdit.tsx, Styles (.link-button, .section-head), sw.js v17, konzept.md.
+- Offen: nach dem Merge Sortieren, Projektgruppen und Reflexion (Sitzungen, Rückblick, erledigte Aufgaben inkl. wiederkehrender) live auf iPhone und Mac testen; optional /impeccable doctor. (Ältere offene Punkte nicht geprüft, da CHANGELOG nicht gelesen wird.)

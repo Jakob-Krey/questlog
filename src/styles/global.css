@@ -1040,6 +1040,25 @@ p.hint {
 .todoist-order a:hover {
   text-decoration: underline;
 }
+/* Kopfzeile eines Abschnitts mit kleiner Textaktion rechts (z. B. „Sortieren“). */
+.section-head {
+  align-items: baseline;
+}
+.section-head h2 {
+  margin-bottom: 8px;
+}
+.link-button,
+.link-button:hover:not(:disabled) {
+  background: none;
+}
+.link-button {
+  padding: 4px 0;
+  color: var(--accent);
+  font-weight: 500;
+}
+.link-button:hover:not(:disabled) {
+  text-decoration: underline;
+}
 /* Projekt-Überschrift innerhalb einer Aufgabenliste (nur bei mehreren Projekten). */
 .task-group + .task-group {
   margin-top: 10px;
