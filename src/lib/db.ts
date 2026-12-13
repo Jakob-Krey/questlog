@@ -308,15 +308,13 @@ export async function deleteSession(
 
 export const reflectionId = (questId: string, isoWeek: string) => `${questId}_${isoWeek}`;
 
-export function watchReflections(uid: string, isoWeek: string, cb: (r: Reflection[]) => void): Unsubscribe {
-  return onSnapshot(query(reflectionsCol(uid), where('isoWeek', '==', isoWeek)), (snap) =>
-    cb(
-      snap.docs.map((d) => {
-        const x = d.data();
-        return { id: d.id, questId: x.questId, isoWeek: x.isoWeek, text: x.text ?? '', updatedAt: ms(x.updatedAt) };
-      }),
-    ),
-  );
+function toReflection(id: string, x: DocumentData): Reflection {
+  return { id, questId: x.questId, isoWeek: x.isoWeek, text: x.text ?? '', updatedAt: ms(x.updatedAt) };
+}
+
+/** Alle Reflexionen (wenige Dokumente pro Woche), für den Rückblick auf frühere Wochen. */
+export function watchAllReflections(uid: string, cb: (r: Reflection[]) => void): Unsubscribe {
+  return onSnapshot(reflectionsCol(uid), (snap) => cb(snap.docs.map((d) => toReflection(d.id, d.data()))));
 }
 
 export function saveReflection(uid: string, questId: string, isoWeek: string, text: string): Promise<void> {

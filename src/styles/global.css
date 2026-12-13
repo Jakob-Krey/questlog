@@ -1051,6 +1051,52 @@ p.hint {
   letter-spacing: 0.02em;
   color: var(--muted);
 }
+/* Reflexion: Sitzungen der Woche, darunter die währenddessen abgehakten Aufgaben. */
+.week-sessions,
+.session-tasks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.week-sessions > li {
+  padding: 3px 0;
+}
+.session-line {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+.session-tasks {
+  margin: 2px 0 2px calc(2.2em + 10px);
+  padding-left: 12px;
+  background: linear-gradient(var(--track), var(--track)) left / 2px 100% no-repeat;
+}
+.session-tasks li {
+  padding: 2px 0;
+  font-size: 0.9rem;
+}
+.session-tasks a {
+  color: var(--text);
+  text-decoration: none;
+}
+.session-tasks a:hover {
+  text-decoration: underline;
+}
+/* Rückblick auf frühere Wochen, standardmäßig eingeklappt. */
+.past-reflections summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.past-reflections li {
+  padding: 6px 0;
+}
+.past-text {
+  margin: 2px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 /* Erledigte Todoist-Aufgaben in der Reflexion: Wochentag links, Text rechts. */
 .done-tasks {
   list-style: none;

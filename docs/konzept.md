@@ -1,4 +1,4 @@
-# Questlog – Konzept (freigegeben 2026-11-21, geändert 2026-11-21: freier Timer entfällt; 2026-11-23: Timer pausierbar; 2026-11-24: Google-Kalender-Sync; 2026-11-26: kein Plan-Hinweis auf den Karten, Quest-Seite, kein Wechseln, Unterschritte; 2026-12-11: Todoist-Aufgaben pro Quest; 2026-12-13: Todoist-Reihenfolge und erledigte Aufgaben in der Reflexion)
+# Questlog – Konzept (freigegeben 2026-11-21, geändert 2026-11-21: freier Timer entfällt; 2026-11-23: Timer pausierbar; 2026-11-24: Google-Kalender-Sync; 2026-11-26: kein Plan-Hinweis auf den Karten, Quest-Seite, kein Wechseln, Unterschritte; 2026-12-11: Todoist-Aufgaben pro Quest; 2026-12-13: Todoist-Reihenfolge, erledigte Aufgaben, Sitzungen und Rückblick in der Reflexion)
 
 Persönliches Zeittracking als Web-App/PWA für Mac und Handy. Quests sind SMART-Ziele mit Meilensteinen, bewusst ohne Enddaten. Zeit wird ausschließlich pro Quest gemessen; freie Timer ohne Quest gibt es nicht (mehr).
 
@@ -29,6 +29,9 @@ Persönliches Zeittracking als Web-App/PWA für Mac und Handy. Quests sind SMART
 
 **Wochenreflexion**
 - Pro Quest und Kalenderwoche ein kurzer Text, daneben Ist- vs. Soll-Stunden. Erneutes Speichern überschreibt.
+- Jede Quest-Karte zeigt die Sitzungen der Woche (Wochentag, Uhrzeit, Arbeitszeit, Notiz; laufender Timer als „läuft“) und unter jeder Sitzung die währenddessen in Todoist abgehakten Aufgaben (Zeitpunkt zwischen Start und Ende, Pausen eingeschlossen). Übrige abgehakte Aufgaben stehen darunter (Entscheidung 2026-12-13).
+- Rückblick: Unter jeder Karte lassen sich die früheren Reflexionen dieser Quest aufklappen, neueste zuerst, um zu prüfen, ob Learnings umgesetzt wurden (Entscheidung 2026-12-13).
+- Angezeigt werden aktive Quests sowie alle, die in der Woche Zeit, eine Reflexion oder erledigte Todoist-Aufgaben haben.
 
 **Google-Kalender-Sync** (Entscheidung 2026-11-24)
 - Seite „Einstellungen“: Schalter Kalender-Sync an/aus (Standard aus) und Button „Jetzt übertragen“ für offene Sitzungen.
