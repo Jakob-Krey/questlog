@@ -280,3 +280,10 @@
 - TaskOrderList.tsx: Griff (Icon „grip“) mit Pointer Events, Fenster-Listener statt Pointer-Capture (Zeile wandert beim Ziehen durchs DOM), touch-action none für iPhone; Tastatur: Pfeiltasten am Griff. Nur innerhalb des Projekts (reorderTask). Erledigte der letzten 30 Tage durchgestrichen mit Datum, nicht verschiebbar. Projektgruppen jetzt alphabetisch, damit sie beim Ziehen nicht springen.
 - Mit Playwright (Maus und iPhone-Touch) an einer temporären Testseite geprüft. Dateien: TaskOrderList.tsx, QuestEdit.tsx, Icon.tsx, todoist.ts (+Tests), global.css, konzept.md, sw.js v17.
 - Offen: nach dem Merge Drag and Drop auf iPhone und Mac testen, dazu Projektgruppen und Reflexion (Sitzungen, Rückblick, erledigte inkl. wiederkehrender); optional /impeccable doctor. (Ältere offene Punkte nicht geprüft, da CHANGELOG nicht gelesen wird.)
+
+## 2026-12-13 22:21 – Todoist-Sortierung wie in Todoist
+- Drag and Drop neu: Aufgabe wird angehoben und schwebt frei, alter Platz bleibt als Lücke, grüne Einfügelinie zeigt die Ziel-Lücke (Jakob: vorheriges Tauschen wirkte unnatürlich).
+- Dateien: src/components/TaskOrderList.tsx, src/lib/todoist.ts (placeTask statt reorderTask), src/styles/global.css, tests/unit/todoist.test.ts, docs/konzept.md, public/sw.js (Cache v18).
+- Maus: ganze Zeile ziehbar (5 px Schwelle), Touch: am Griff; Klick auf den Link nach dem Ziehen wird unterdrückt.
+Offen:
+- Live-Test der Todoist-Anzeige, Sortierung und Reflexion durch Jakob.
